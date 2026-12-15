@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import TarjetaProyecto from '../components/TarjetaProyecto.astro';
+import Fecha from '../components/Fecha.astro';
+import { getCollection } from 'astro:content';
+
+const porFecha = (a: any, b: any) => b.data.fecha.valueOf() - a.data.fecha.valueOf();
+const proyectos = (await getCollection('proyectos')).sort(porFecha);
+const destacados = (proyectos.filter((p) => p.data.destacado).length ? proyectos.filter((p) => p.data.destacado) : proyectos).slice(0, 3);
+const logros = (await getCollection('logros')).sort(porFecha).slice(0, 3);
+const certificados = (await getCollection('certificados')).sort(porFecha).slice(0, 3);
+---
+<Base>
+  <section class="intro">
+    <div class="eyebrow">Portafolio</div>
+    <h1>Hanner C</h1>
+    <p class="lema">[Tu frase o a qué te dedicas]</p>
+    <p class="texto-2">Mis proyectos, logros y certificados, en un solo lugar.</p>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-proyectos">
+    <div class="seccion-cab"><h2 id="t-proyectos">Proyectos</h2><a href="/proyectos">Ver todos →</a></div>
+    <div class="rejilla">
+      {destacados.map((p) => <TarjetaProyecto id={p.id} {...p.data} />)}
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-logros">
+    <div class="seccion-cab"><h2 id="t-logros">Logros</h2><a href="/logros">Ver todos →</a></div>
+    <div class="rejilla">
+      {logros.map((l) => (
+        <article class="tarjeta">
+          <span class="meta"><Fecha fecha={l.data.fecha} />{l.data.lugar && ` · ${l.data.lugar}`}</span>
+          <h3>{l.data.titulo}</h3>
+          <p>{l.body?.trim()}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-cert">
+    <div class="seccion-cab"><h2 id="t-cert">Certificados</h2><a href="/certificados">Ver todos →</a></div>
+    <div class="rejilla">
+      {certificados.map((c) => (
+        <article class="tarjeta">
+          <span class="meta">{c.data.emisor} · <Fecha fecha={c.data.fecha} /></span>
+          <h3>{c.data.titulo}</h3>
+          <ul class="pildoras">{c.data.etiquetas.map((e) => <li class="pildora dorada">{e}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

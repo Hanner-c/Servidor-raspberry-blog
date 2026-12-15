@@ -1,0 +1,13 @@
+---
+import Fecha from './Fecha.astro';
+interface Props { id: string; titulo: string; resumen: string; fecha: Date; etiquetas: string[]; }
+const { id, titulo, resumen, fecha, etiquetas } = Astro.props;
+---
+<a class="tarjeta" href={`/proyectos/${id}`}>
+  <span class="meta"><Fecha fecha={fecha} /></span>
+  <h3>{titulo}</h3>
+  <p>{resumen}</p>
+  <ul class="pildoras">
+    {etiquetas.map((e) => <li class="pildora">{e}</li>)}
+  </ul>
+</a>

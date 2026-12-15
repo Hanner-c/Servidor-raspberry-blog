@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Fecha from '../../components/Fecha.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const proyectos = await getCollection('proyectos');
+  return proyectos.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+<Base titulo={p.data.titulo} descripcion={p.data.resumen}>
+  <a class="volver" href="/proyectos">← Proyectos</a>
+  <section class="intro">
+    <div class="eyebrow"><Fecha fecha={p.data.fecha} /></div>
+    <h1>{p.data.titulo}</h1>
+    <p class="texto-2">{p.data.resumen}</p>
+    <ul class="pildoras">{p.data.etiquetas.map((e) => <li class="pildora">{e}</li>)}</ul>
+    {p.data.enlace && <p><a href={p.data.enlace} rel="noopener">Ver proyecto →</a></p>}
+  </section>
+  <article class="prosa"><Content /></article>
+</Base>

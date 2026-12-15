@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Fecha from '../components/Fecha.astro';
+import { getCollection } from 'astro:content';
+const logros = (await getCollection('logros')).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+---
+<Base titulo="Logros" descripcion="Logros y recorrido de Hanner C.">
+  <section class="intro">
+    <div class="eyebrow">Recorrido</div>
+    <h1>Logros</h1>
+    <p class="texto-2">Hitos importantes de mi recorrido.</p>
+  </section>
+  <ol class="linea">
+    {logros.map((l) => (
+      <li>
+        <article class="tarjeta">
+          <span class="meta"><Fecha fecha={l.data.fecha} />{l.data.lugar && ` · ${l.data.lugar}`}</span>
+          <h3>{l.data.titulo}</h3>
+          <p>{l.body?.trim()}</p>
+        </article>
+      </li>
+    ))}
+  </ol>
+</Base>

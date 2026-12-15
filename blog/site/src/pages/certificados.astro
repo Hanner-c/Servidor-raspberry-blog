@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Fecha from '../components/Fecha.astro';
+import { getCollection } from 'astro:content';
+const certificados = (await getCollection('certificados')).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+---
+<Base titulo="Certificados" descripcion="Certificados y cursos de Hanner C.">
+  <section class="intro">
+    <div class="eyebrow">Formación</div>
+    <h1>Certificados</h1>
+    <p class="texto-2">Cursos y certificaciones completadas.</p>
+  </section>
+  <div class="rejilla">
+    {certificados.map((c) => (
+      <article class="tarjeta">
+        <span class="icono" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg>
+        </span>
+        <span class="meta">{c.data.emisor} · <Fecha fecha={c.data.fecha} /></span>
+        <h3>{c.data.titulo}</h3>
+        {c.body?.trim() && <p>{c.body.trim()}</p>}
+        <ul class="pildoras">
+          {c.data.etiquetas.map((e) => <li class="pildora dorada">{e}</li>)}
+        </ul>
+        {c.data.credencial && <a href={c.data.credencial} rel="noopener">Ver credencial →</a>}
+      </article>
+    ))}
+  </div>
+</Base>

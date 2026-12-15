@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarjetaProyecto from '../../components/TarjetaProyecto.astro';
+import { getCollection } from 'astro:content';
+const proyectos = (await getCollection('proyectos')).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+---
+<Base titulo="Proyectos" descripcion="Proyectos realizados por Hanner C.">
+  <section class="intro">
+    <div class="eyebrow">Proyectos</div>
+    <h1>Proyectos</h1>
+    <p class="texto-2">Trabajos realizados, de la idea al resultado.</p>
+  </section>
+  <div class="rejilla">
+    {proyectos.map((p) => <TarjetaProyecto id={p.id} {...p.data} />)}
+  </div>
+</Base>
