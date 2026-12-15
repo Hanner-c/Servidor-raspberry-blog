@@ -6,7 +6,7 @@ RUN npm ci --no-audit --no-fund
 COPY site/ ./
 ARG SITE_URL=http://localhost
 ENV SITE_URL=$SITE_URL
-RUN npm run build
+RUN npm test && npm run build
 
 # 2) Servir solo los archivos generados con Caddy
 FROM caddy:2-alpine

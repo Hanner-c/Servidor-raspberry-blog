@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev --host",
     "build": "astro build",
-    "preview": "astro preview --host"
+    "preview": "astro preview --host",
+    "test": "node --test tests/*.test.ts"
   },
   "dependencies": {
     "astro": "^7.5.1",

@@ -10,7 +10,7 @@ const proyectos = defineCollection({
     fecha: z.coerce.date(),
     etiquetas: z.array(z.string()).default([]),
     destacado: z.boolean().default(false),
-    enlace: z.string().url().optional(),
+    enlace: z.union([z.string().url(), z.string().startsWith('/')]).optional(),
   }),
 });
 

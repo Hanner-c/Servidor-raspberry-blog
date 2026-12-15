@@ -24,6 +24,7 @@
     <a href="{% url 'seccion' 'reportes' %}" {% if seccion == 'reportes' %}aria-current="page"{% endif %}>Reportes finales</a>
     <hr>
     <a href="{% url 'clientes' %}" {% if seccion == 'clientes' %}aria-current="page"{% endif %}>Clientes</a>
+    <a href="{{ blog_url }}calculadora">Calculadora de impresión</a>
     <div class="menu-pie">
       <hr>
       <span class="menu-titulo">CONFIGURACIÓN</span>

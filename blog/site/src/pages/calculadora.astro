@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import { MATERIALES, PREDETERMINADO } from '../lib/calculo3d';
+
+const d = PREDETERMINADO;
+// Campos del formulario: [id, etiqueta, valor, paso, unidad, ayuda]
+const grupos = [
+  {
+    titulo: 'Pieza',
+    campos: [
+      ['gramos', 'Peso de la pieza', d.gramos, 1, 'g', 'Lo dice el laminador; incluye soportes.'],
+      ['horas', 'Tiempo de impresión', d.horas, 0.25, 'h', 'Por pieza. 1 h 30 min = 1.5'],
+      ['cantidad', 'Cantidad de piezas', d.cantidad, 1, 'pzas', ''],
+    ],
+  },
+  {
+    titulo: 'Impresora y electricidad',
+    campos: [
+      ['watts', 'Consumo de la impresora', d.watts, 5, 'W', 'Promedio con la cama caliente.'],
+      ['precioKwh', 'Precio de la electricidad', d.precioKwh, 0.05, 'Q/kWh', 'Está en tu recibo de luz.'],
+      ['precioImpresora', 'Precio de la impresora', d.precioImpresora, 50, 'Q', ''],
+      ['vidaUtilHoras', 'Vida útil esperada', d.vidaUtilHoras, 100, 'h', 'Se reparte su costo entre estas horas.'],
+      ['mantenimientoHora', 'Mantenimiento', d.mantenimientoHora, 0.05, 'Q/h', 'Boquillas, camas, correas…'],
+    ],
+  },
+  {
+    titulo: 'Trabajo y negocio',
+    campos: [
+      ['minutosManoObra', 'Tu tiempo por pieza', d.minutosManoObra, 1, 'min', 'Preparar, laminar, quitar soportes, lijar.'],
+      ['tarifaHora', 'Tarifa de tu trabajo', d.tarifaHora, 5, 'Q/h', ''],
+      ['fallos', 'Impresiones fallidas', d.fallos, 1, '%', 'Material y máquina que se pierden.'],
+      ['margen', 'Margen de ganancia', d.margen, 5, '%', 'Sobre el costo.'],
+    ],
+  },
+] as const;
+---
+<Base titulo="Calculadora de impresión 3D" descripcion="Calcula el costo y el precio de venta de una impresión 3D: material, electricidad, desgaste, mano de obra, fallos, margen e IVA.">
+  <section class="intro">
+    <div class="eyebrow">Herramienta</div>
+    <h1>Calculadora 3D</h1>
+    <p class="texto-2">Cuánto cuesta realmente una impresión y a cuánto venderla. Los valores se guardan en tu navegador para la próxima vez.</p>
+  </section>
+
+  <div class="calc">
+    <form class="calc-form" id="calc" novalidate>
+      <fieldset class="tarjeta">
+        <legend>Material</legend>
+        <div class="calc-campos">
+          <label class="campo">Filamento
+            <select name="material">
+              {Object.keys(MATERIALES).map((m) => <option value={m}>{m}</option>)}
+            </select>
+          </label>
+          <label class="campo">Precio del filamento
+            <span class="con-unidad"><input name="precioKg" type="number" inputmode="decimal" min="0" step="5" value={d.precioKg} /><span>Q/kg</span></span>
+          </label>
+        </div>
+      </fieldset>
+
+      {grupos.map((g) => (
+        <fieldset class="tarjeta">
+          <legend>{g.titulo}</legend>
+          <div class="calc-campos">
+            {g.campos.map(([id, etiqueta, valor, paso, unidad, ayuda]) => (
+              <label class="campo">{etiqueta}
+                <span class="con-unidad"><input name={id} type="number" inputmode="decimal" min="0" step={paso} value={valor} /><span>{unidad}</span></span>
+                {ayuda && <small>{ayuda}</small>}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+
+      <div class="calc-acciones">
+        <label class="campo-check"><input type="checkbox" name="conIva" checked={d.conIva} /> Agregar IVA (12 %)</label>
+        <button type="button" class="boton-borde" id="restablecer">Restablecer valores</button>
+      </div>
+    </form>
+
+    <aside class="tarjeta calc-resultado" aria-live="polite">
+      <span class="meta">Precio por pieza</span>
+      <output class="calc-precio" id="r-precio">Q 0.00</output>
+      <p class="calc-total" id="r-total-linea">Total: <strong id="r-total">Q 0.00</strong></p>
+      <table class="calc-tabla">
+        <tbody>
+          <tr><td>Material</td><td id="r-material"></td></tr>
+          <tr><td>Electricidad</td><td id="r-electricidad"></td></tr>
+          <tr><td>Desgaste y mantenimiento</td><td id="r-maquina"></td></tr>
+          <tr><td>Mano de obra</td><td id="r-manoObra"></td></tr>
+          <tr><td>Fallos</td><td id="r-fallos"></td></tr>
+          <tr class="calc-sub"><td>Costo</td><td id="r-costo"></td></tr>
+          <tr><td>Ganancia</td><td id="r-ganancia"></td></tr>
+          <tr><td>IVA</td><td id="r-iva"></td></tr>
+        </tbody>
+      </table>
+      <div class="calc-barra" id="r-barra" aria-hidden="true"></div>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import { calcular, MATERIALES, PREDETERMINADO, type Entrada } from '../lib/calculo3d';
+
+  const CLAVE = 'calculadora3d:v1';
+  const form = document.getElementById('calc') as HTMLFormElement;
+  const q = (v: number) => `Q ${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const campo = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const numeros = Object.keys(PREDETERMINADO).filter((k) => k !== 'conIva') as (keyof Entrada)[];
+  const colores: Record<string, string> = {
+    material: '#6C97F2', electricidad: '#E2B04A', maquina: '#9DB0D6', manoObra: '#2D5BC0', fallos: '#E57373', ganancia: '#4CAF50',
+  };
+
+  function leer(): Entrada {
+    const e = { ...PREDETERMINADO };
+    for (const k of numeros) (e as any)[k] = parseFloat(campo(k).value);
+    e.conIva = campo('conIva').checked;
+    return e;
+  }
+
+  function escribir(e: Partial<Entrada> & { material?: string }) {
+    for (const k of numeros) if (e[k] !== undefined) campo(k).value = String(e[k]);
+    if (e.conIva !== undefined) campo('conIva').checked = e.conIva;
+    if (e.material) (form.elements.namedItem('material') as HTMLSelectElement).value = e.material;
+  }
+
+  function actualizar() {
+    const e = leer();
+    const r = calcular(e);
+    for (const k of ['material', 'electricidad', 'maquina', 'manoObra', 'fallos', 'costo', 'ganancia', 'iva'] as const) {
+      document.getElementById(`r-${k}`)!.textContent = q(r[k]);
+    }
+    document.getElementById('r-precio')!.textContent = q(r.precio);
+    document.getElementById('r-total')!.textContent = q(r.total);
+    document.getElementById('r-total-linea')!.hidden = !(e.cantidad > 1);
+    const partes = ['material', 'electricidad', 'maquina', 'manoObra', 'fallos', 'ganancia'] as const;
+    const suma = partes.reduce((s, k) => s + r[k], 0) || 1;
+    document.getElementById('r-barra')!.innerHTML = partes
+      .map((k) => `<span style="flex:${r[k] / suma};background:${colores[k]}"></span>`).join('');
+    const material = (form.elements.namedItem('material') as HTMLSelectElement).value;
+    try { localStorage.setItem(CLAVE, JSON.stringify({ ...e, material })); } catch {}
+  }
+
+  try {
+    const guardado = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+    if (guardado) escribir(guardado);
+  } catch {}
+
+  form.addEventListener('input', actualizar);
+  (form.elements.namedItem('material') as HTMLSelectElement).addEventListener('change', (ev) => {
+    const precio = MATERIALES[(ev.target as HTMLSelectElement).value];
+    if (precio) campo('precioKg').value = String(precio);
+    actualizar();
+  });
+  document.getElementById('restablecer')!.addEventListener('click', () => {
+    escribir({ ...PREDETERMINADO, material: 'PLA' });
+    actualizar();
+  });
+  actualizar();
+</script>
