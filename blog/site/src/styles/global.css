@@ -176,3 +176,8 @@ a.tarjeta:hover { border-color: rgba(108, 151, 242, 0.55); transform: translateY
 .lista { margin: 0; padding-left: 18px; color: var(--texto-2); font-size: 15px; line-height: 1.55; }
 .h-chico { font-size: 20px; }
 a.pildora { text-decoration: none; }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+.videos figure { margin: 0; }
+.videos video { width: 100%; border-radius: 16px; border: 1px solid var(--borde); background: #000; display: block; }
+.videos figcaption { color: var(--texto-2); font-size: 14px; margin-top: 8px; }
+.logro-foto { width: 100%; height: auto; border-radius: 16px; margin-top: 12px; border: 1px solid var(--borde); }

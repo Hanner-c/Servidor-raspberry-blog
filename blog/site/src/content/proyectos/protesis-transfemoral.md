@@ -6,6 +6,8 @@ contexto: Universidad Mesoamericana · Comunidad Arduino Guatemala
 etiquetas: [FreeCAD, Impresión 3D, Responsabilidad social]
 destacado: true
 orden: 2
+portada: ../../assets/proyectos/protesis-transfemoral/socket.jpg
+portadaAlt: Socket de la prótesis impreso en 3D en azul, unido a la rodilla protésica
 ---
 
 Proyecto de **responsabilidad social** de la Universidad Mesoamericana, con el respaldo de la **Comunidad Arduino Guatemala**. La primera versión se hizo en 2024 y la **versión 2 en 2026**.

@@ -18,6 +18,8 @@
 		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-ancestors 'none'"
 		-Server
 	}
+	@videos path /videos/*
+	header @videos Cache-Control "public, max-age=604800"
 	@assets path /_astro/*
 	header @assets Cache-Control "public, max-age=31536000, immutable"
 

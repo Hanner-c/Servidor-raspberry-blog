@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
 import Fecha from '../components/Fecha.astro';
 import { getCollection } from 'astro:content';
 const logros = (await getCollection('logros')).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
@@ -17,6 +18,7 @@ const logros = (await getCollection('logros')).sort((a, b) => b.data.fecha.value
           <span class="meta"><Fecha fecha={l.data.fecha} formato="anio" />{l.data.lugar && ` · ${l.data.lugar}`}</span>
           <h3>{l.data.titulo}</h3>
           <p>{l.body?.trim()}</p>
+          {l.data.foto && <Image class="logro-foto" src={l.data.foto} alt={l.data.fotoAlt ?? l.data.titulo} widths={[600, 1000]} sizes="(max-width: 700px) 100vw, 700px" loading="lazy" />}
         </article>
       </li>
     ))}

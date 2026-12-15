@@ -18,16 +18,23 @@ const proyectos = defineCollection({
       portada: image().optional(),
       portadaAlt: z.string().optional(),
       galeria: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      // Los videos NO van en git: viven en /srv/datos/apps/blog/videos (ver README)
+      videos: z
+        .array(z.object({ src: z.string().regex(/^\/videos\/[\w-]+\.mp4$/), titulo: z.string() }))
+        .default([]),
     }),
 });
 
 const logros = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/logros' }),
-  schema: z.object({
-    titulo: z.string(),
-    fecha: z.coerce.date(),
-    lugar: z.string().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      titulo: z.string(),
+      fecha: z.coerce.date(),
+      lugar: z.string().optional(),
+      foto: image().optional(),
+      fotoAlt: z.string().optional(),
+    }),
 });
 
 const certificados = defineCollection({

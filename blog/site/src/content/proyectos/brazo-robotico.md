@@ -5,6 +5,8 @@ contexto: Robótica I
 etiquetas: [YOLOv8, OpenCV, Arduino, Python]
 destacado: true
 orden: 3
+portada: ../../assets/proyectos/brazo-robotico/brazo.jpg
+portadaAlt: Brazo robótico impreso en 3D con pinza de engranes y servomotores
 ---
 
 Brazo robótico de **4 grados de libertad** para el curso de Robótica I.

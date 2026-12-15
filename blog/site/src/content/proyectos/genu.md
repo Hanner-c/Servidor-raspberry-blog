@@ -6,6 +6,26 @@ contexto: Proyecto de carrera
 etiquetas: [Arduino, Raspberry Pi, Control de motores, Rehabilitación]
 destacado: true
 orden: 1
+portada: ../../assets/proyectos/genu/prototipo.jpg
+portadaAlt: Prototipo GENU montado sobre la camilla, con su gabinete de control
+videos:
+  - src: /videos/genu-demostracion.mp4
+    titulo: Demostración del movimiento de flexo-extensión
+galeria:
+  - src: ../../assets/proyectos/genu/equipo.jpg
+    alt: El equipo junto al prototipo GENU
+  - src: ../../assets/proyectos/genu/entrega-fundabiem.jpg
+    alt: Entrega formal del prototipo en FUNDABIEM Quetzaltenango
+  - src: ../../assets/proyectos/genu/diseno-freecad.jpg
+    alt: Diseño de la camilla y el CPM en FreeCAD
+  - src: ../../assets/proyectos/genu/pcb-2d.jpg
+    alt: Diseño de la PCB de control en EasyEDA
+  - src: ../../assets/proyectos/genu/pcb-3d.jpg
+    alt: Vista 3D de la PCB con el Arduino Nano
+  - src: ../../assets/proyectos/genu/drivers-bts7960.jpg
+    alt: Drivers BTS7960 sobre soportes impresos en 3D
+  - src: ../../assets/proyectos/genu/motor.jpg
+    alt: Motor, drivers y electrónica montados en el riel del CPM
 ---
 
 Sistema inteligente de **movimiento pasivo continuo (CPM)** para la rehabilitación de rodilla, dirigido a pacientes del Centro de Rehabilitación **FUNDABIEM Quetzaltenango** y entregado formalmente a la institución.

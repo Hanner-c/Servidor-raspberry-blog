@@ -26,6 +26,21 @@ const d = p.data;
       sizes="(max-width: 1240px) 100vw, 1240px" loading="eager" />
   )}
   <article class="prosa"><Content /></article>
+  {d.videos.length > 0 && (
+    <section class="seccion" aria-labelledby="t-videos">
+      <h2 id="t-videos">En funcionamiento</h2>
+      <div class="videos">
+        {d.videos.map((v) => (
+          <figure>
+            <video controls preload="none" playsinline poster={v.src.replace(/\.mp4$/, '.jpg')}>
+              <source src={v.src} type="video/mp4" />
+            </video>
+            <figcaption>{v.titulo}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
   {d.galeria.length > 0 && (
     <section class="seccion" aria-labelledby="t-galeria">
       <h2 id="t-galeria">Galería</h2>

@@ -12,6 +12,9 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:8081:80"
+    volumes:
+      # Videos del portafolio: pesan mucho para git, viven en el disco de datos
+      - /srv/datos/apps/blog/videos:/srv/videos:ro
     read_only: true
     tmpfs:
       - /config

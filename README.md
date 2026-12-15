@@ -60,3 +60,8 @@ cd cotizador && docker compose --profile pruebas run --rm --build pruebas
 ## Bitácora
 
 El historial de commits documenta cada paso: preparación de la Pi, Nextcloud, el blog, el Cotizador, la seguridad y la Calculadora 3D.
+
+## Fotos y videos del blog
+
+- **Fotos:** `blog/site/src/assets/proyectos/<proyecto>/`. Se suben sin metadatos (EXIF/GPS) y Astro las convierte a WebP al construir.
+- **Videos:** no van en git, porque pesan mucho. Viven en `/srv/datos/apps/blog/videos/` (en H.264 sin audio, cada uno con su póster `.jpg`), y el contenedor del blog los sirve en `/videos/`. Se declaran en el proyecto con `videos: [{ src: /videos/nombre.mp4, titulo: ... }]`.
