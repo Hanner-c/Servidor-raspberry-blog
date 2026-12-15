@@ -111,8 +111,8 @@ a.tarjeta:hover { border-color: rgba(108, 151, 242, 0.55); transform: translateY
 
 /* Línea de tiempo (logros) */
 .linea { list-style: none; margin: 0; padding: 0 0 0 28px; border-left: 2px solid rgba(108, 151, 242, 0.35); display: flex; flex-direction: column; gap: 24px; }
-.linea li { position: relative; }
-.linea li::before {
+.linea > li { position: relative; }
+.linea > li::before {
   content: ''; position: absolute; left: -36px; top: 30px;
   width: 14px; height: 14px; background: var(--dorado); border-radius: 3px;
 }
@@ -173,7 +173,7 @@ a.tarjeta:hover { border-color: rgba(108, 151, 242, 0.55); transform: translateY
 .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
 .galeria img { width: 100%; height: 220px; object-fit: cover; border-radius: 16px; display: block; border: 1px solid var(--borde); transition: transform .2s; }
 .galeria a:hover img { transform: scale(1.02); }
-.lista { margin: 0; padding-left: 18px; color: var(--texto-2); font-size: 15px; line-height: 1.55; }
+.lista { list-style: disc; margin: 0; padding-left: 18px; color: var(--texto-2); font-size: 15px; line-height: 1.55; }
 .h-chico { font-size: 20px; }
 a.pildora { text-decoration: none; }
 .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
@@ -181,3 +181,4 @@ a.pildora { text-decoration: none; }
 .videos video { width: 100%; border-radius: 16px; border: 1px solid var(--borde); background: #000; display: block; }
 .videos figcaption { color: var(--texto-2); font-size: 14px; margin-top: 8px; }
 .logro-foto { width: 100%; height: auto; border-radius: 16px; margin-top: 12px; border: 1px solid var(--borde); }
+.lista li::marker { color: var(--acento); }
