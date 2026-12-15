@@ -54,6 +54,7 @@ services:
     volumes:
       - /srv/datos/apps/nextcloud/html:/var/www/html
       - /srv/datos/apps/nextcloud/data:/var/www/html/data
+      - ./php-sin-jit.ini:/usr/local/etc/php/conf.d/zz-sin-jit.ini:ro
     mem_limit: 1g
 
   cron:
@@ -65,4 +66,5 @@ services:
     volumes:
       - /srv/datos/apps/nextcloud/html:/var/www/html
       - /srv/datos/apps/nextcloud/data:/var/www/html/data
+      - ./php-sin-jit.ini:/usr/local/etc/php/conf.d/zz-sin-jit.ini:ro
     mem_limit: 256m
