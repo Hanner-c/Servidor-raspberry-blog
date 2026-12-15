@@ -259,3 +259,14 @@ def test_firma_dibujada(cliente_web, perfil):
     )
     perfil.refresh_from_db()
     assert perfil.firma.name.endswith(".png")
+
+
+def test_borrar_foto_no_redirige_fuera_del_sitio(cliente_web, proyecto):
+    from core.models import Foto
+
+    foto = Foto.objects.create(proyecto=proyecto, categoria="visita", imagen=imagen())
+    r = cliente_web.post(
+        reverse("foto_borrar", args=[foto.pk]), {"volver": "https://sitio-malo.com/"}
+    )
+    assert r.url == reverse("tablero")
+    assert not Foto.objects.exists()

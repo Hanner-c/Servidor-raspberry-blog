@@ -10,6 +10,7 @@ from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils._os import safe_join
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from . import blog, pdf
@@ -456,7 +457,10 @@ def foto_borrar(request, foto_id):
     foto.imagen.delete(save=False)
     foto.delete()
     messages.success(request, "Foto eliminada.")
-    return redirect(request.POST.get("volver") or "tablero")
+    volver = request.POST.get("volver", "")
+    if not url_has_allowed_host_and_scheme(volver, {request.get_host()}, request.is_secure()):
+        volver = "tablero"
+    return redirect(volver)
 
 
 def media(request, ruta):
