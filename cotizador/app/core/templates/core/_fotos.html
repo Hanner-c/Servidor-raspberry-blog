@@ -1,0 +1,16 @@
+{# Galería de fotos con botón para borrar. Requiere: fotos #}
+{% if fotos %}
+<ul class="galeria">
+  {% for f in fotos %}
+  <li>
+    <a href="{{ f.imagen.url }}" target="_blank" rel="noopener"><img src="{{ f.imagen.url }}" alt="Foto {{ forloop.counter }}" loading="lazy"></a>
+    {% if borrable %}
+    <form method="post" action="{% url 'foto_borrar' f.pk %}" data-confirmar="¿Eliminar esta foto?">
+      {% csrf_token %}<input type="hidden" name="volver" value="{{ request.get_full_path }}">
+      <button class="foto-borrar" aria-label="Eliminar foto">×</button>
+    </form>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}

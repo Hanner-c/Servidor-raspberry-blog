@@ -1,0 +1,1 @@
+<label class="f{% if campo.errors %} con-error{% endif %}">{{ campo.label|capfirst }}{{ campo }}{% for e in campo.errors %}<small class="error">{{ e }}</small>{% endfor %}{% if campo.help_text %}<small class="tenue">{{ campo.help_text }}</small>{% endif %}</label>

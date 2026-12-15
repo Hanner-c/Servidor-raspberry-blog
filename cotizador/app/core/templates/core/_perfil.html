@@ -1,0 +1,13 @@
+{# Cabecera con el perfil fijado del proyecto #}
+<section class="tarjeta perfil-fijo">
+  {% if proyecto.perfil.logo %}
+    <img class="perfil-logo" src="{{ proyecto.perfil.logo.url }}" alt="">
+  {% else %}
+    <span class="perfil-ini">{{ proyecto.perfil.iniciales }}</span>
+  {% endif %}
+  <span class="perfil-datos">
+    <strong>{{ proyecto.perfil }}</strong>
+    <small>{{ proyecto.perfil.telefono|default:"[Teléfono]" }} · {{ proyecto.perfil.direccion|default:"[Dirección]" }} · el logo y la firma salen en el PDF</small>
+  </span>
+  <small class="tenue">Perfil fijado en la visita técnica</small>
+</section>

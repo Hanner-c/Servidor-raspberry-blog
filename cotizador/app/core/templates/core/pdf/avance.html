@@ -1,0 +1,20 @@
+{% extends "core/pdf/base.html" %}{% load cotizador %}
+{% block titulo %}Avance {{ proyecto.codigo }}{% endblock %}
+{% block contenido %}
+<h1>Resumen de avance</h1>
+<p class="sub">{{ proyecto.codigo }} · {{ proyecto.nombre }} · {{ proyecto.cliente }} · Al {% now "d/m/Y" %}</p>
+<table class="datos">
+  <tr><td>Inicio</td><td>{{ proyecto.fecha_inicio|date:"d/m/Y"|default:"—" }}</td></tr>
+  <tr><td>Fecha límite</td><td>{{ proyecto.fecha_limite|date:"d/m/Y"|default:"—" }}</td></tr>
+  {% if transcurrido is not None %}<tr><td>Tiempo transcurrido</td><td>{{ transcurrido }} % del plazo</td></tr>{% endif %}
+  <tr><td>Avance real</td><td><strong>{{ proyecto.avance }} %</strong> de las tareas terminadas</td></tr>
+</table>
+{% if tareas %}<h2>Tareas</h2>
+<table><thead><tr><th>Tarea</th><th>Semanas</th><th>Estado</th></tr></thead><tbody>
+{% for t in tareas %}<tr><td>{{ t.nombre }}</td><td>{{ t.semana_inicio }}{% if t.semana_fin != t.semana_inicio %}–{{ t.semana_fin }}{% endif %}</td><td>{{ t.terminada|yesno:"✓ Terminada,Pendiente" }}</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% if registros %}<h2>Bitácora</h2>
+<table><thead><tr><th>Fecha</th><th class="der">Horas</th><th>Trabajo realizado</th></tr></thead><tbody>
+{% for r in registros %}<tr><td>{{ r.fecha|date:"d/m/Y" }}</td><td class="num">{{ r.horas }}</td><td class="texto">{{ r.descripcion }}</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% endblock %}

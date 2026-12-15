@@ -1,0 +1,10 @@
+{% extends "core/base.html" %}
+{% block titulo %}{{ cliente|default:"Nuevo cliente" }}{% endblock %}
+{% block contenido %}
+<a class="volver" href="{% url 'clientes' %}">← Clientes</a>
+<h1>{{ cliente|default:"Nuevo cliente" }}</h1>
+<form method="post" class="tarjeta pila">{% csrf_token %}
+  <div class="rejilla-2">{% for campo in form %}{% include "core/_campo.html" %}{% endfor %}</div>
+  <div class="acciones"><button class="btn btn-rojo">Guardar cliente</button></div>
+</form>
+{% endblock %}

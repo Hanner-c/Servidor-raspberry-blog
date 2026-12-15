@@ -1,0 +1,17 @@
+{% load static %}<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión · Cotizador</title><link rel="icon" href="{% static 'core/favicon.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'core/app.css' %}"></head>
+<body class="login">
+<main class="tarjeta login-caja">
+  <img src="{% static 'core/logo-blanco.svg' %}" alt="Hanner C" width="70" height="56">
+  <h1>Cotizador</h1>
+  {% if form.errors %}<p class="aviso aviso-error">Usuario o contraseña incorrectos.</p>{% endif %}
+  <form method="post">{% csrf_token %}
+    <label class="f">Usuario{{ form.username }}</label>
+    <label class="f">Contraseña{{ form.password }}</label>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-rojo">Entrar</button>
+  </form>
+</main>
+</body></html>

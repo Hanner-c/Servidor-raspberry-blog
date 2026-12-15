@@ -1,0 +1,87 @@
+{% extends "core/base.html" %}
+{% block titulo %}Visita {{ proyecto.codigo }}{% endblock %}
+{% block contenido %}
+<a class="volver" href="{% url 'tablero' %}">← Proyectos</a>
+<div class="cab"><div>
+  <h1>Hoja de visita técnica previa</h1>
+  <p class="tenue">{{ proyecto.codigo }} · {{ proyecto.cliente }} · Etapa 1 de 4. Lo que anotes aquí alimenta la cotización.</p>
+</div></div>
+{% include "core/_pasos.html" with paso=1 %}
+
+<form method="post" enctype="multipart/form-data" class="pila">{% csrf_token %}
+  {{ form.non_field_errors }}{{ pform.non_field_errors }}
+  <section class="tarjeta fila-perfil">
+    {% include "core/_campo.html" with campo=pform.perfil %}
+    <p class="tenue">Su logo, datos de contacto y firma se usan en esta hoja y pasan a la cotización, el avance y el reporte final. {% if bloqueado %}<strong>Quedó fijado al crear la cotización.</strong>{% else %}<a href="{% url 'perfiles' %}">Editar perfiles</a>{% endif %}</p>
+  </section>
+
+  <section class="tarjeta pila">
+    <h2>Datos de la visita</h2>
+    <div class="rejilla-3">
+      {% include "core/_campo.html" with campo=pform.nombre %}
+      <label class="f">Cliente<input type="text" value="{{ proyecto.cliente }}" disabled></label>
+      {% include "core/_campo.html" with campo=form.contacto %}
+      {% include "core/_campo.html" with campo=form.telefono %}
+      {% include "core/_campo.html" with campo=form.direccion %}
+      {% include "core/_campo.html" with campo=form.fecha_hora %}
+      {% include "core/_campo.html" with campo=form.tecnico %}
+    </div>
+    {% include "core/_campo.html" with campo=form.solicitud %}
+  </section>
+
+  <section class="tarjeta pila">
+    <h2>Levantamiento en sitio</h2>
+    {% include "core/_campo.html" with campo=form.condiciones %}
+    {{ mediciones.management_form }}
+    <div class="desplaza">
+      <table class="tabla tabla-form" data-formset="med">
+        <thead><tr><th>Medición / elemento</th><th class="w-num">Cantidad</th><th class="w-unidad">Unidad</th><th class="w-x"><span class="oculto">Acciones</span></th></tr></thead>
+        <tbody>
+        {% for f in mediciones %}
+          <tr class="fila-form">
+            <td>{{ f.id }}{{ f.descripcion }}{{ f.descripcion.errors }}</td>
+            <td>{{ f.cantidad }}</td>
+            <td>{{ f.unidad }}</td>
+            <td>{{ f.DELETE.as_hidden }}<button type="button" class="btn-x" data-quitar aria-label="Quitar fila">×</button></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+        <template><tr class="fila-form">
+          <td>{{ mediciones.empty_form.id }}{{ mediciones.empty_form.descripcion }}</td>
+          <td>{{ mediciones.empty_form.cantidad }}</td>
+          <td>{{ mediciones.empty_form.unidad }}</td>
+          <td>{{ mediciones.empty_form.DELETE.as_hidden }}<button type="button" class="btn-x" data-quitar aria-label="Quitar fila">×</button></td>
+        </tr></template>
+      </table>
+    </div>
+    <button type="button" class="btn btn-borde" data-agregar="med">+ Agregar medición</button>
+  </section>
+
+  <section class="tarjeta pila">
+    <h2>Requisitos y riesgos detectados</h2>
+    <div class="checks">{% for c in form.riesgos %}<label class="check">{{ c.tag }} {{ c.choice_label }}</label>{% endfor %}</div>
+    {% include "core/_campo.html" with campo=form.notas_riesgos %}
+  </section>
+
+  <section class="tarjeta pila">
+    <h2>Fotos</h2>
+    {% include "core/_fotos.html" with borrable=True %}
+    <label class="subir">{{ form.fotos }}<strong>Toma fotos o súbelas desde el celular</strong><small class="tenue">Puedes elegir varias. Se guardan en el disco del servidor, en la carpeta del proyecto.</small></label>
+  </section>
+
+  <section class="tarjeta pila">
+    {% include "core/_campo.html" with campo=form.recomendaciones %}
+    {% include "core/_campo.html" with campo=form.firma_cliente %}
+  </section>
+
+  <div class="acciones">
+    <button class="btn btn-borde" name="guardar">Guardar borrador</button>
+    <a class="btn btn-borde" href="{% url 'visita_pdf' proyecto.pk %}" target="_blank">Descargar PDF</a>
+    {% if not bloqueado %}
+      <button class="btn btn-rojo" name="crear_cotizacion">Crear cotización con estos datos →</button>
+    {% else %}
+      <a class="btn btn-rojo" href="{% url 'cotizacion' proyecto.pk %}">Ir a la cotización →</a>
+    {% endif %}
+  </div>
+</form>
+{% endblock %}

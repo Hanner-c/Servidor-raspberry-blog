@@ -1,0 +1,8 @@
+{# Navegación entre las 4 etapas del proyecto #}
+<nav class="pasos" aria-label="Etapas del proyecto">
+  {% url 'visita' proyecto.pk as u1 %}{% url 'cotizacion' proyecto.pk as u2 %}{% url 'avance' proyecto.pk as u3 %}{% url 'reporte' proyecto.pk as u4 %}
+  <a href="{{ u1 }}" {% if paso == 1 %}aria-current="step"{% endif %}>1 · Visita</a>
+  {% if proyecto.etapa >= 2 %}<a href="{{ u2 }}" {% if paso == 2 %}aria-current="step"{% endif %}>2 · Cotización</a>{% else %}<span>2 · Cotización</span>{% endif %}
+  {% if proyecto.etapa >= 3 %}<a href="{{ u3 }}" {% if paso == 3 %}aria-current="step"{% endif %}>3 · Avance</a>{% else %}<span>3 · Avance</span>{% endif %}
+  {% if proyecto.etapa >= 4 %}<a href="{{ u4 }}" {% if paso == 4 %}aria-current="step"{% endif %}>4 · Reporte final</a>{% else %}<span>4 · Reporte final</span>{% endif %}
+</nav>

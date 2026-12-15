@@ -1,0 +1,94 @@
+{% extends "core/base.html" %}{% load cotizador %}
+{% block titulo %}Avance {{ proyecto.codigo }}{% endblock %}
+{% block contenido %}
+<a class="volver" href="{% url 'tablero' %}">← Proyectos</a>
+<div class="cab"><div>
+  <h1>Avance · {{ proyecto.nombre }}</h1>
+  <p class="tenue">{{ proyecto.codigo }} · Etapa 3 de 4.{% if proyecto.cotizacion %} Cotización {{ proyecto.cotizacion.codigo }} {{ proyecto.cotizacion.get_estado_display|lower }}.{% endif %}</p>
+</div></div>
+{% include "core/_pasos.html" with paso=3 %}
+{% include "core/_perfil.html" %}
+
+<section class="resumen">
+  <div class="tarjeta dato"><small class="tenue">Inicio</small><strong>{{ proyecto.fecha_inicio|date:"d/m/Y"|default:"—" }}</strong></div>
+  <div class="tarjeta dato"><small class="tenue">Fecha límite</small><strong>{{ proyecto.fecha_limite|date:"d/m/Y"|default:"—" }}</strong></div>
+  <div class="tarjeta dato"><small class="tenue">Tiempo transcurrido</small><strong>{% if transcurrido is not None %}{{ transcurrido }} % del plazo{% else %}—{% endif %}</strong></div>
+  <div class="tarjeta dato"><small class="tenue">Avance real</small><strong class="rojo">{{ proyecto.avance }} % de las tareas</strong></div>
+</section>
+
+<details class="tarjeta" {% if fform.errors or not proyecto.fecha_limite %}open{% endif %}>
+  <summary>Cambiar fechas</summary>
+  <form method="post" class="fila-form-inline">{% csrf_token %}<input type="hidden" name="accion" value="fechas">
+    {{ fform.non_field_errors }}
+    {% include "core/_campo.html" with campo=fform.fecha_inicio %}
+    {% include "core/_campo.html" with campo=fform.fecha_limite %}
+    <button class="btn btn-borde">Guardar fechas</button>
+  </form>
+</details>
+
+<section class="tarjeta pila" id="cronograma">
+  <div class="cab-sec"><h2>Cronograma de tareas</h2><small class="tenue">Marca una tarea al terminarla y el avance se recalcula</small></div>
+  <div class="desplaza">
+    <div class="gantt" style="--semanas: {{ n_semanas }}">
+      <div class="gantt-fila gantt-cab"><span>Tarea</span><div class="gantt-semanas">{% for s in semanas %}<span>Semana {{ s }}</span>{% endfor %}</div><span>Fotos</span></div>
+      {% for t in tareas %}
+      <div class="gantt-fila">
+        <div class="gantt-tarea">
+          <form method="post" action="{% url 'tarea_toggle' proyecto.pk t.pk %}">{% csrf_token %}
+            <button class="check-btn{% if t.terminada %} hecho{% endif %}" aria-pressed="{{ t.terminada|yesno:'true,false' }}" aria-label="Marcar «{{ t.nombre }}» como {{ t.terminada|yesno:'pendiente,terminada' }}">{% if t.terminada %}✓{% endif %}</button>
+          </form>
+          <span><span class="{% if t.terminada %}tachado{% endif %}">{{ t.nombre }}</span><br><small class="tenue">{{ t.terminada|yesno:"Terminada,Pendiente" }}</small></span>
+          <form method="post" action="{% url 'tarea_borrar' proyecto.pk t.pk %}" data-confirmar="¿Eliminar la tarea «{{ t.nombre }}»?">{% csrf_token %}<button class="btn-x" aria-label="Eliminar tarea">×</button></form>
+        </div>
+        <div class="gantt-semanas">{% for s in semanas %}<span class="celda{% if t|en_semana:s %} activa{% if t.terminada %} hecha{% endif %}{% endif %}"></span>{% endfor %}</div>
+        <div class="gantt-fotos">
+          {% for f in t.fotos.all %}<a href="{{ f.imagen.url }}" target="_blank" rel="noopener"><img src="{{ f.imagen.url }}" alt="Foto de {{ t.nombre }}" loading="lazy"></a>{% endfor %}
+          <form method="post" enctype="multipart/form-data" action="{% url 'tarea_fotos' proyecto.pk t.pk %}" class="subir-mini">{% csrf_token %}
+            <label aria-label="Agregar fotos a {{ t.nombre }}">＋<input type="file" name="fotos" accept="image/*" multiple data-enviar-al-elegir></label>
+          </form>
+        </div>
+      </div>
+      {% empty %}
+      <p class="vacio">Todavía no hay tareas. Agrega la primera abajo.</p>
+      {% endfor %}
+    </div>
+  </div>
+  <form method="post" class="fila-form-inline">{% csrf_token %}<input type="hidden" name="accion" value="tarea">
+    {% include "core/_campo.html" with campo=tform.nombre %}
+    {% include "core/_campo.html" with campo=tform.semana_inicio %}
+    {% include "core/_campo.html" with campo=tform.semana_fin %}
+    <button class="btn btn-borde">+ Agregar tarea</button>
+  </form>
+</section>
+
+<div class="rejilla-2 alinear-arriba">
+  <section class="tarjeta pila">
+    <h2>Registrar avance del día</h2>
+    <form method="post" enctype="multipart/form-data" class="pila">{% csrf_token %}<input type="hidden" name="accion" value="registro">
+      <div class="rejilla-2">
+        {% include "core/_campo.html" with campo=rform.fecha %}
+        {% include "core/_campo.html" with campo=rform.horas %}
+      </div>
+      {% include "core/_campo.html" with campo=rform.descripcion %}
+      {% include "core/_campo.html" with campo=rform.fotos %}
+      <div><button class="btn btn-rojo">Guardar registro</button></div>
+    </form>
+  </section>
+  <section class="tarjeta pila">
+    <div class="cab-sec"><h2>Bitácora</h2><small class="tenue">{{ proyecto.horas_trabajadas }} h en total</small></div>
+    <ol class="bitacora">
+      {% for r in registros %}
+      <li><strong>{{ r.fecha|date:"d/m/Y" }} · {{ r.horas }} h</strong><p>{{ r.descripcion|linebreaksbr }}</p>
+        {% include "core/_fotos.html" with fotos=r.fotos.all borrable=True %}</li>
+      {% empty %}<li class="vacio">Sin registros todavía.</li>{% endfor %}
+    </ol>
+  </section>
+</div>
+
+<div class="acciones">
+  <a class="btn btn-borde" href="{% url 'avance_pdf' proyecto.pk %}" target="_blank">Resumen para el cliente (PDF)</a>
+  <form method="post">{% csrf_token %}<input type="hidden" name="accion" value="terminar">
+    <button class="btn btn-rojo" {% if proyecto.etapa < 4 %}data-confirmar="¿Terminar la ejecución y pasar al reporte final?"{% endif %}>{% if proyecto.etapa >= 4 %}Ir al reporte final →{% else %}Terminar y hacer reporte final →{% endif %}</button>
+  </form>
+</div>
+{% endblock %}

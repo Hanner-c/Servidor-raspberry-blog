@@ -1,0 +1,78 @@
+{% extends "core/base.html" %}{% load cotizador %}
+{% block titulo %}Reporte {{ proyecto.codigo }}{% endblock %}
+{% block contenido %}
+<a class="volver" href="{% url 'tablero' %}">← Proyectos</a>
+<div class="cab"><div>
+  <h1>Reporte final · {{ proyecto.nombre }}</h1>
+  <p class="tenue">{{ proyecto.codigo }} · Etapa 4 de 4. Los datos de la cotización y la bitácora se llenan solos.</p>
+</div>{% if proyecto.etapa == 5 %}<span class="pildora gris">Cerrado</span>{% endif %}</div>
+{% include "core/_pasos.html" with paso=4 %}
+{% include "core/_perfil.html" %}
+
+<form method="post" enctype="multipart/form-data" class="pila">{% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="rejilla-2 alinear-arriba">
+    <section class="tarjeta pila">
+      <h2>Presupuesto</h2>
+      <table class="tabla">
+        <thead><tr><th>Concepto</th><th class="der">Cotizado</th><th class="der">Real</th></tr></thead>
+        <tbody>
+          {% for etiqueta, cotizado, real in presupuesto %}
+          <tr><td>{{ etiqueta }}</td><td class="der">{{ cotizado|dinero:cot.simbolo }}</td><td class="der">
+            {% if forloop.counter == 1 %}{{ form.real_materiales }}{% elif forloop.counter == 2 %}{{ form.real_mano_obra }}{% else %}{{ form.real_servicios }}{% endif %}
+          </td></tr>
+          {% endfor %}
+          <tr class="fila-total"><td>Total (sin IVA)</td><td class="der">{{ cotizado_total|dinero:cot.simbolo }}</td><td class="der">{{ rep.real_total|dinero:cot.simbolo }}</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="tarjeta pila">
+      <h2>Tiempo</h2>
+      <table class="tabla">
+        <thead><tr><th>Concepto</th><th>Planificado</th><th>Real</th></tr></thead>
+        <tbody>
+          <tr><td>Inicio</td><td>{{ proyecto.fecha_inicio|date:"d/m/Y"|default:"—" }}</td><td>{{ proyecto.fecha_inicio|date:"d/m/Y"|default:"—" }}</td></tr>
+          <tr><td>Entrega</td><td>{{ proyecto.fecha_limite|date:"d/m/Y"|default:"—" }}</td><td>{{ form.fecha_entrega }}</td></tr>
+          <tr><td>Horas</td><td>{{ cot.plazo|default:"—" }}</td><td>{{ proyecto.horas_trabajadas }} h</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="tarjeta pila">
+    <h2>Trabajo entregado</h2>
+    {% include "core/_campo.html" with campo=form.resumen %}
+    {% include "core/_campo.html" with campo=form.cambios %}
+    <div class="rejilla-2 alinear-arriba">
+      <div class="pila"><h3>Antes <small class="tenue">Fotos de la visita técnica</small></h3>
+        {% include "core/_fotos.html" with fotos=antes %}{% if not antes %}<p class="tenue">Sin fotos de la visita.</p>{% endif %}</div>
+      <div class="pila"><h3>Después <small class="tenue">Fotos de la entrega</small></h3>
+        {% include "core/_fotos.html" with fotos=despues borrable=True %}
+        <label class="subir">{{ form.fotos }}<strong>Agregar fotos de la entrega</strong></label></div>
+    </div>
+  </section>
+
+  <section class="tarjeta pila">
+    {% include "core/_campo.html" with campo=form.mantenimiento %}
+    <div class="rejilla-3">
+      {% include "core/_campo.html" with campo=form.garantia %}
+      {% include "core/_campo.html" with campo=form.recibido_por %}
+      {% include "core/_campo.html" with campo=form.calificacion %}
+    </div>
+    <label class="check">{{ form.publicar_blog }} {{ form.publicar_blog.label|capfirst }}</label>
+  </section>
+
+  <section class="tarjeta firma-caja">
+    <h2>Firma del responsable</h2>
+    {% if proyecto.perfil.firma %}<img class="firma" src="{{ proyecto.perfil.firma.url }}" alt="Firma">{% else %}<p class="tenue">[Firma virtual del perfil]</p>{% endif %}
+    <span>{{ proyecto.perfil.encargado }} · {{ proyecto.perfil.empresa }}</span>
+    <label class="check">{{ form.incluir_firma }} {{ form.incluir_firma.label|capfirst }}</label>
+  </section>
+
+  <div class="acciones">
+    <button class="btn btn-borde" name="guardar">Guardar</button>
+    <a class="btn btn-borde" href="{% url 'reporte_pdf' proyecto.pk %}" target="_blank">Descargar PDF</a>
+    {% if proyecto.etapa < 5 %}<button class="btn btn-rojo" name="cerrar" data-confirmar="¿Cerrar el proyecto?">Cerrar proyecto</button>{% endif %}
+  </div>
+</form>
+{% endblock %}
