@@ -1,3 +1,5 @@
+import pcbJlcpcb from '../assets/sobre-mi/pcb-jlcpcb.jpg';
+
 // Datos del currículum que se muestran en «Sobre mí» (sin teléfono ni dirección).
 export const perfil = {
   nombre: 'Hanner Chuc',
@@ -8,7 +10,10 @@ export const perfil = {
   github: 'https://github.com/Hanner-c',
 };
 
-export const experiencia = [
+export const experiencia: {
+  puesto: string; lugar: string; periodo: string; puntos: string[];
+  foto?: { src: ImageMetadata; alt: string };
+}[] = [
   {
     puesto: 'Técnico de mantenimiento industrial',
     lugar: 'GES, Global Electric Systems',
@@ -23,7 +28,9 @@ export const experiencia = [
       'Servicio técnico, diagnóstico y reparación de equipos electrónicos.',
       'Elaboración de cotizaciones y hojas de servicio para clientes.',
       'Diseño e impresión 3D de piezas funcionales.',
+      'Diseño de placas (PCB) en EasyEDA, fabricadas en China con JLCPCB.',
     ],
+    foto: { src: pcbJlcpcb, alt: 'PCB verde fabricada por JLCPCB con un módulo ESP32 con puerto Ethernet' },
   },
 ];
 
@@ -46,7 +53,7 @@ export const habilidades: [string, string[]][] = [
   ['Visión por computadora', ['YOLOv8', 'OpenCV', 'ONNX']],
   ['Automatización y control', ['PLC', 'Contactores', 'Robots industriales', 'PID', 'Motores DC, paso a paso y brushless', 'Encoders', 'L298N · DRV8825 · TMC2209 · BTS7960']],
   ['Comunicación', ['Serial UART', 'I2C', 'WebSocket', 'HTTP', 'WiFi']],
-  ['Diseño y fabricación', ['FreeCAD', 'Impresión 3D', 'RoboDK (robots KUKA)']],
+  ['Diseño y fabricación', ['FreeCAD', 'Impresión 3D', 'PCB en EasyEDA', 'Fabricación con JLCPCB', 'RoboDK (robots KUKA)']],
   ['Interfaces HMI', ['Tkinter', 'Pygame', 'Páginas web en ESP']],
   ['Documentación', ['LaTeX/Overleaf (IEEE)', 'Word (APA)']],
   ['Redes', ['Factibilidad de enlaces de fibra óptica y microondas']],

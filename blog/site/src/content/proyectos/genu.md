@@ -11,6 +11,8 @@ portadaAlt: Prototipo GENU montado sobre la camilla, con su gabinete de control
 videos:
   - src: /videos/genu-demostracion.mp4
     titulo: Demostración del movimiento de flexo-extensión
+  - src: /videos/genu-paciente.mp4
+    titulo: Sesión con un paciente real de FUNDABIEM (publicado con su consentimiento)
 galeria:
   - src: ../../assets/proyectos/genu/equipo.jpg
     alt: El equipo junto al prototipo GENU

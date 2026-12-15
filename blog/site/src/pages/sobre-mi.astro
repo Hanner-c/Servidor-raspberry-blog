@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { perfil, experiencia, educacion, habilidades, idiomas } from '../data/cv';
 ---
@@ -23,6 +24,7 @@ import { perfil, experiencia, educacion, habilidades, idiomas } from '../data/cv
           <h3>{e.puesto}</h3>
           <p>{e.lugar}</p>
           <ul class="lista">{e.puntos.map((p) => <li>{p}</li>)}</ul>
+          {e.foto && <Image class="logro-foto" src={e.foto.src} alt={e.foto.alt} widths={[600, 1000]} sizes="(max-width: 700px) 100vw, 700px" loading="lazy" />}
         </article></li>
       ))}
     </ol>
