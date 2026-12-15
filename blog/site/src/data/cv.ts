@@ -1,5 +1,3 @@
-import pcbJlcpcb from '../assets/sobre-mi/pcb-jlcpcb.jpg';
-
 // Datos del currículum que se muestran en «Sobre mí» (sin teléfono ni dirección).
 export const perfil = {
   nombre: 'Hanner Chuc',
@@ -30,7 +28,6 @@ export const experiencia: {
       'Diseño e impresión 3D de piezas funcionales.',
       'Diseño de placas (PCB) en EasyEDA, fabricadas en China con JLCPCB.',
     ],
-    foto: { src: pcbJlcpcb, alt: 'PCB verde fabricada por JLCPCB con un módulo ESP32 con puerto Ethernet' },
   },
 ];
 
