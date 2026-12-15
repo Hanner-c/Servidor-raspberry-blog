@@ -22,8 +22,8 @@ const d = p.data;
     {d.enlace && <p><a class="pildora solida" href={d.enlace} rel="noopener">Abrir proyecto →</a></p>}
   </section>
   {d.portada && (
-    <Image class="proyecto-hero" src={d.portada} alt={d.portadaAlt ?? d.titulo} widths={[800, 1240]}
-      sizes="(max-width: 1240px) 100vw, 1240px" loading="eager" />
+    <Image class="proyecto-hero" src={d.portada} alt={d.portadaAlt ?? d.titulo} widths={[600, 1000]}
+      sizes="(max-width: 700px) 100vw, 600px" loading="eager" />
   )}
   <article class="prosa"><Content /></article>
   {d.videos.length > 0 && (
