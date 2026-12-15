@@ -2,8 +2,10 @@
 titulo: Cotizador
 resumen: App web para llevar proyectos de principio a fin — visita técnica, cotización con IVA, avance con bitácora y reporte final — con PDF de cada etapa.
 fecha: 2026-12-15
+contexto: Proyecto personal
 etiquetas: [Django, Python, Docker, Pruebas]
-destacado: true
+destacado: false
+orden: 20
 enlace: https://servidor-hc.tail32d48d.ts.net:8443/
 ---
 

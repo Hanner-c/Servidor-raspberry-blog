@@ -8,13 +8,13 @@ const logros = (await getCollection('logros')).sort((a, b) => b.data.fecha.value
   <section class="intro">
     <div class="eyebrow">Recorrido</div>
     <h1>Logros</h1>
-    <p class="texto-2">Hitos importantes de mi recorrido.</p>
+    <p class="texto-2">Charlas, entregas y eventos de mi recorrido.</p>
   </section>
   <ol class="linea">
     {logros.map((l) => (
       <li>
         <article class="tarjeta">
-          <span class="meta"><Fecha fecha={l.data.fecha} />{l.data.lugar && ` · ${l.data.lugar}`}</span>
+          <span class="meta"><Fecha fecha={l.data.fecha} formato="anio" />{l.data.lugar && ` · ${l.data.lugar}`}</span>
           <h3>{l.data.titulo}</h3>
           <p>{l.body?.trim()}</p>
         </article>

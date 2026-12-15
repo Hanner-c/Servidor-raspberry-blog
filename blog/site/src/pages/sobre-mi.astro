@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { perfil, experiencia, educacion, habilidades, idiomas } from '../data/cv';
+---
+<Base titulo="Sobre mí" descripcion={perfil.titular}>
+  <section class="intro">
+    <div class="eyebrow">Sobre mí</div>
+    <h1>{perfil.nombre}</h1>
+    <p class="lema">{perfil.titular}</p>
+    <p class="texto-2">{perfil.resumen}</p>
+    <ul class="pildoras">
+      <li class="pildora borde">{perfil.ciudad}</li>
+      <li><a class="pildora solida" href={perfil.github} rel="noopener">GitHub</a></li>
+    </ul>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-exp">
+    <h2 id="t-exp">Experiencia</h2>
+    <ol class="linea">
+      {experiencia.map((e) => (
+        <li><article class="tarjeta">
+          <span class="meta">{e.periodo}</span>
+          <h3>{e.puesto}</h3>
+          <p>{e.lugar}</p>
+          <ul class="lista">{e.puntos.map((p) => <li>{p}</li>)}</ul>
+        </article></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-edu">
+    <h2 id="t-edu">Educación</h2>
+    <div class="rejilla">
+      {educacion.map((e) => (
+        <article class="tarjeta">
+          <span class="meta">{e.periodo}</span>
+          <h3>{e.titulo}</h3>
+          <p>{e.lugar}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-hab">
+    <h2 id="t-hab">Habilidades técnicas</h2>
+    <div class="rejilla">
+      {habilidades.map(([grupo, items]) => (
+        <article class="tarjeta">
+          <h3 class="h-chico">{grupo}</h3>
+          <ul class="pildoras">{items.map((i) => <li class="pildora">{i}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-idi">
+    <h2 id="t-idi">Idiomas</h2>
+    <ul class="pildoras">{idiomas.map(([i, n]) => <li class="pildora dorada">{i}: {n}</li>)}</ul>
+  </section>
+</Base>

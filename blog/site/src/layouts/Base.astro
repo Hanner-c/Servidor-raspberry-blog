@@ -7,11 +7,12 @@ import '../styles/global.css';
 import { COTIZADOR_URL } from '../config';
 
 interface Props { titulo?: string; descripcion?: string; }
-const { titulo, descripcion = 'Proyectos, logros y certificados de Hanner C.' } = Astro.props;
+const { titulo, descripcion = 'Hanner Chuc: estudiante de Ingeniería en Electrónica. Sistemas embebidos, robótica, visión por computadora e impresión 3D.' } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} · Hanner C` : 'Hanner C';
 const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
 const enlaces = [
   { href: '/', texto: 'Inicio' },
+  { href: '/sobre-mi', texto: 'Sobre mí' },
   { href: '/proyectos', texto: 'Proyectos' },
   { href: '/logros', texto: 'Logros' },
   { href: '/certificados', texto: 'Certificados' },

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Fecha from '../../components/Fecha.astro';
 import { getCollection, render } from 'astro:content';
@@ -9,15 +10,32 @@ export async function getStaticPaths() {
 }
 const { p } = Astro.props;
 const { Content } = await render(p);
+const d = p.data;
 ---
-<Base titulo={p.data.titulo} descripcion={p.data.resumen}>
+<Base titulo={d.titulo} descripcion={d.resumen}>
   <a class="volver" href="/proyectos">← Proyectos</a>
   <section class="intro">
-    <div class="eyebrow"><Fecha fecha={p.data.fecha} /></div>
-    <h1>{p.data.titulo}</h1>
-    <p class="texto-2">{p.data.resumen}</p>
-    <ul class="pildoras">{p.data.etiquetas.map((e) => <li class="pildora">{e}</li>)}</ul>
-    {p.data.enlace && <p><a href={p.data.enlace} rel="noopener">Ver proyecto →</a></p>}
+    <div class="eyebrow">{d.contexto}{d.contexto && d.fecha && ' · '}{d.fecha && <Fecha fecha={d.fecha} formato="anio" />}</div>
+    <h1 class="h1-proyecto">{d.titulo}</h1>
+    <p class="texto-2">{d.resumen}</p>
+    <ul class="pildoras">{d.etiquetas.map((e) => <li class="pildora">{e}</li>)}</ul>
+    {d.enlace && <p><a class="pildora solida" href={d.enlace} rel="noopener">Abrir proyecto →</a></p>}
   </section>
+  {d.portada && (
+    <Image class="proyecto-hero" src={d.portada} alt={d.portadaAlt ?? d.titulo} widths={[800, 1240]}
+      sizes="(max-width: 1240px) 100vw, 1240px" loading="eager" />
+  )}
   <article class="prosa"><Content /></article>
+  {d.galeria.length > 0 && (
+    <section class="seccion" aria-labelledby="t-galeria">
+      <h2 id="t-galeria">Galería</h2>
+      <div class="galeria">
+        {d.galeria.map((f) => (
+          <a href={f.src.src} target="_blank" rel="noopener">
+            <Image src={f.src} alt={f.alt} widths={[400, 800]} sizes="(max-width: 700px) 100vw, 400px" loading="lazy" />
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 </Base>

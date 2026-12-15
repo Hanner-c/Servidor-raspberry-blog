@@ -1,8 +1,11 @@
 ---
-interface Props { fecha: Date; formato?: 'mes' | 'dia'; }
+interface Props { fecha: Date; formato?: 'mes' | 'dia' | 'anio'; }
 const { fecha, formato = 'mes' } = Astro.props;
-const texto = fecha.toLocaleDateString('es-GT', formato === 'mes'
-  ? { month: 'long', year: 'numeric', timeZone: 'UTC' }
-  : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const opciones: Record<string, Intl.DateTimeFormatOptions> = {
+  mes: { month: 'long', year: 'numeric', timeZone: 'UTC' },
+  dia: { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' },
+  anio: { year: 'numeric', timeZone: 'UTC' },
+};
+const texto = fecha.toLocaleDateString('es-GT', opciones[formato]);
 ---
 <time datetime={fecha.toISOString().slice(0, 10)}>{texto}</time>

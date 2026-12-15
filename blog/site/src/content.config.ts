@@ -4,14 +4,21 @@ import { z } from 'astro/zod';
 
 const proyectos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/proyectos' }),
-  schema: z.object({
-    titulo: z.string(),
-    resumen: z.string(),
-    fecha: z.coerce.date(),
-    etiquetas: z.array(z.string()).default([]),
-    destacado: z.boolean().default(false),
-    enlace: z.union([z.string().url(), z.string().startsWith('/')]).optional(),
-  }),
+  // Las fotos van en src/assets/proyectos/<proyecto>/ y Astro las optimiza (WebP, tamaños)
+  schema: ({ image }) =>
+    z.object({
+      titulo: z.string(),
+      resumen: z.string(),
+      fecha: z.coerce.date().optional(), // sin fecha: se muestra el contexto
+      contexto: z.string().optional(), // curso o lugar, p. ej. «Robótica I»
+      etiquetas: z.array(z.string()).default([]),
+      destacado: z.boolean().default(false),
+      orden: z.number().default(100), // menor = aparece primero
+      enlace: z.union([z.string().url(), z.string().startsWith('/')]).optional(),
+      portada: image().optional(),
+      portadaAlt: z.string().optional(),
+      galeria: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+    }),
 });
 
 const logros = defineCollection({
@@ -28,6 +35,7 @@ const certificados = defineCollection({
   schema: z.object({
     titulo: z.string(),
     emisor: z.string(),
+    lugar: z.string().optional(),
     fecha: z.coerce.date(),
     credencial: z.string().url().optional(),
     etiquetas: z.array(z.string()).default([]),

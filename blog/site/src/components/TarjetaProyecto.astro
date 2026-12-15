@@ -1,10 +1,22 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Fecha from './Fecha.astro';
-interface Props { id: string; titulo: string; resumen: string; fecha: Date; etiquetas: string[]; }
-const { id, titulo, resumen, fecha, etiquetas } = Astro.props;
+
+interface Props {
+  id: string; titulo: string; resumen: string; fecha?: Date; contexto?: string;
+  etiquetas: string[]; portada?: ImageMetadata; portadaAlt?: string;
+}
+const { id, titulo, resumen, fecha, contexto, etiquetas, portada, portadaAlt } = Astro.props;
 ---
-<a class="tarjeta" href={`/proyectos/${id}`}>
-  <span class="meta"><Fecha fecha={fecha} /></span>
+<a class="tarjeta proyecto" href={`/proyectos/${id}`}>
+  {portada && (
+    <Image class="proyecto-portada" src={portada} alt={portadaAlt ?? ''} widths={[400, 800]}
+      sizes="(max-width: 700px) 100vw, 400px" loading="lazy" />
+  )}
+  <span class="meta">
+    {contexto}{contexto && fecha && ' · '}{fecha && <Fecha fecha={fecha} formato="anio" />}
+  </span>
   <h3>{titulo}</h3>
   <p>{resumen}</p>
   <ul class="pildoras">

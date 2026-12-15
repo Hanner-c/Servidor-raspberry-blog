@@ -2,8 +2,10 @@
 titulo: Calculadora de impresión 3D
 resumen: Calcula cuánto cuesta realmente una pieza impresa en 3D y a cuánto venderla, considerando material, luz, desgaste, mano de obra, fallos, margen e IVA.
 fecha: 2026-12-15
+contexto: Proyecto personal
 etiquetas: [Impresión 3D, TypeScript, Astro]
-destacado: true
+destacado: false
+orden: 21
 enlace: /calculadora
 ---
 

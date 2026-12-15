@@ -4,9 +4,10 @@ import TarjetaProyecto from '../components/TarjetaProyecto.astro';
 import Fecha from '../components/Fecha.astro';
 import { getCollection } from 'astro:content';
 import { COTIZADOR_URL } from '../config';
+import { porOrdenYFecha, porFecha } from '../lib/orden';
+import { perfil } from '../data/cv';
 
-const porFecha = (a: any, b: any) => b.data.fecha.valueOf() - a.data.fecha.valueOf();
-const proyectos = (await getCollection('proyectos')).sort(porFecha);
+const proyectos = (await getCollection('proyectos')).sort(porOrdenYFecha);
 const destacados = (proyectos.filter((p) => p.data.destacado).length ? proyectos.filter((p) => p.data.destacado) : proyectos).slice(0, 3);
 const logros = (await getCollection('logros')).sort(porFecha).slice(0, 3);
 const certificados = (await getCollection('certificados')).sort(porFecha).slice(0, 3);
@@ -15,8 +16,8 @@ const certificados = (await getCollection('certificados')).sort(porFecha).slice(
   <section class="intro">
     <div class="eyebrow">Portafolio</div>
     <h1>Hanner C</h1>
-    <p class="lema">[Tu frase o a qué te dedicas]</p>
-    <p class="texto-2">Mis proyectos, logros y certificados, en un solo lugar.</p>
+    <p class="lema">{perfil.titular}</p>
+    <p class="texto-2">Prototipos con Arduino, ESP32 y Raspberry Pi: del control de motores y sensores a la visión por computadora y las interfaces HMI. <a href="/sobre-mi">Más sobre mí →</a></p>
   </section>
 
   <section class="seccion" aria-labelledby="t-herramientas">
@@ -59,7 +60,7 @@ const certificados = (await getCollection('certificados')).sort(porFecha).slice(
     <div class="rejilla">
       {logros.map((l) => (
         <article class="tarjeta">
-          <span class="meta"><Fecha fecha={l.data.fecha} />{l.data.lugar && ` · ${l.data.lugar}`}</span>
+          <span class="meta"><Fecha fecha={l.data.fecha} formato="anio" />{l.data.lugar && ` · ${l.data.lugar}`}</span>
           <h3>{l.data.titulo}</h3>
           <p>{l.body?.trim()}</p>
         </article>
