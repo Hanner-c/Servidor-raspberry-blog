@@ -1,0 +1,69 @@
+# Nextcloud + MariaDB + Redis
+# Datos en el disco: /srv/datos/apps/nextcloud
+# Acceso: http://<ip-de-la-pi>:8080 en la red local, y HTTPS por Tailscale (tailscale serve)
+name: nextcloud
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MARIADB_AUTO_UPGRADE: "1"
+    volumes:
+      - /srv/datos/apps/nextcloud/db:/var/lib/mysql
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD} --maxmemory 128mb --maxmemory-policy allkeys-lru
+    mem_limit: 192m
+
+  app:
+    image: nextcloud:35-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "8080:80"
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_HOST_PASSWORD: ${REDIS_PASSWORD}
+      NEXTCLOUD_TRUSTED_DOMAINS: ${NEXTCLOUD_TRUSTED_DOMAINS}
+      TRUSTED_PROXIES: 127.0.0.1 172.16.0.0/12
+      OVERWRITEPROTOCOL: ${OVERWRITEPROTOCOL:-http}
+      PHP_MEMORY_LIMIT: 512M
+      PHP_UPLOAD_LIMIT: 10G
+      APACHE_BODY_LIMIT: "0"
+    volumes:
+      - /srv/datos/apps/nextcloud/html:/var/www/html
+      - /srv/datos/apps/nextcloud/data:/var/www/html/data
+    mem_limit: 1g
+
+  cron:
+    image: nextcloud:35-apache
+    restart: unless-stopped
+    entrypoint: /cron.sh
+    depends_on:
+      - app
+    volumes:
+      - /srv/datos/apps/nextcloud/html:/var/www/html
+      - /srv/datos/apps/nextcloud/data:/var/www/html/data
+    mem_limit: 256m
