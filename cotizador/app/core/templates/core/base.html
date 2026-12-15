@@ -11,10 +11,10 @@
 <body>
 <div class="app">
   <nav class="menu" aria-label="Secciones">
-    <a class="menu-marca" href="{% url 'tablero' %}">
-      <img src="{% static 'core/logo-blanco.svg' %}" alt="" width="40" height="32">
-      <span>Cotizador</span>
-    </a>
+    <div class="menu-marca">
+      <a href="{{ blog_url }}" title="Ir a la página principal"><img src="{% static 'core/logo-blanco.svg' %}" alt="Hanner C, ir a la página principal" width="40" height="32"></a>
+      <a href="{% url 'tablero' %}">Cotizador</a>
+    </div>
     <a href="{% url 'tablero' %}" {% if seccion == 'proyectos' %}aria-current="page"{% endif %}>Proyectos</a>
     <hr>
     <span class="menu-titulo">FLUJO DEL PROYECTO</span>

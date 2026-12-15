@@ -4,6 +4,7 @@ import '@fontsource/inter/600.css';
 import '@fontsource/pixelify-sans/600.css';
 import '@fontsource/pixelify-sans/700.css';
 import '../styles/global.css';
+import { COTIZADOR_URL } from '../config';
 
 interface Props { titulo?: string; descripcion?: string; }
 const { titulo, descripcion = 'Proyectos, logros y certificados de Hanner C.' } = Astro.props;
@@ -14,8 +15,9 @@ const enlaces = [
   { href: '/proyectos', texto: 'Proyectos' },
   { href: '/logros', texto: 'Logros' },
   { href: '/certificados', texto: 'Certificados' },
+  { href: COTIZADOR_URL, texto: 'Cotizador' },
 ];
-const activo = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(href));
+const activo = (href: string) => (href === '/' ? ruta === '/' : href.startsWith('/') && ruta.startsWith(href));
 ---
 <!doctype html>
 <html lang="es">

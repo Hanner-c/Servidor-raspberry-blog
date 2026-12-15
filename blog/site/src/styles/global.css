@@ -102,6 +102,13 @@ a.tarjeta:hover { border-color: rgba(108, 151, 242, 0.55); transform: translateY
 .pildora.solida { background: var(--azul); color: #fff; border-color: var(--azul); }
 .pildora.dorada { background: rgba(226, 176, 74, 0.15); color: #F1D08C; border-color: rgba(226, 176, 74, 0.45); }
 
+.oculto { position: absolute; left: -9999px; }
+.herramienta .icono { width: 72px; height: 72px; border-radius: 20px; }
+.herramienta h3 { font-size: 30px; }
+.icono-rojo { background: #D32F2F; }
+.pildora.roja { background: #D32F2F; color: #fff; border-color: #D32F2F; }
+.pildora.borde { background: transparent; color: var(--texto-3); border-color: rgba(255, 255, 255, 0.25); }
+
 /* Línea de tiempo (logros) */
 .linea { list-style: none; margin: 0; padding: 0 0 0 28px; border-left: 2px solid rgba(108, 151, 242, 0.35); display: flex; flex-direction: column; gap: 24px; }
 .linea li { position: relative; }

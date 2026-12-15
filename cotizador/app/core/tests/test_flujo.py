@@ -270,3 +270,9 @@ def test_borrar_foto_no_redirige_fuera_del_sitio(cliente_web, proyecto):
     )
     assert r.url == reverse("tablero")
     assert not Foto.objects.exists()
+
+
+def test_logo_lleva_al_blog(cliente_web, settings):
+    settings.BLOG_URL = "https://blog.ejemplo/"
+    html = cliente_web.get(reverse("tablero")).text
+    assert 'href="https://blog.ejemplo/"' in html

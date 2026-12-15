@@ -36,8 +36,11 @@ h3 { font-size: 15px; margin: 0; }
 .menu a, .enlace-menu { color: var(--menu); padding: 12px; text-decoration: none; border-radius: 8px; }
 .menu a:hover, .enlace-menu:hover { color: #fff; background: rgba(255,255,255,.05); }
 .menu a[aria-current] { color: #fff; background: rgba(229,57,53,.18); font-weight: 500; }
-.menu-marca { display: flex; align-items: center; gap: 10px; padding: 0 12px 20px !important; color: #fff !important; background: none !important; }
-.menu-marca span { font: 600 20px var(--pixel); }
+.menu-marca { display: flex; align-items: center; gap: 4px; padding: 0 0 20px; }
+.menu .menu-marca a { padding: 6px 8px; color: #fff; background: none; }
+.menu .menu-marca a:hover { background: rgba(255,255,255,.06); }
+.menu .menu-marca a:last-child { font: 600 20px var(--pixel); }
+.menu-marca img { display: block; }
 .menu hr { border: 0; border-top: 1px solid rgba(255,255,255,.12); margin: 12px 0 4px; width: 100%; }
 .menu-titulo { padding: 4px 12px; font-size: 12px; letter-spacing: .12em; color: var(--tenue); }
 .menu-pie { margin-top: auto; padding-top: 24px; display: flex; flex-direction: column; gap: 4px; }
@@ -46,7 +49,7 @@ h3 { font-size: 15px; margin: 0; }
 @media (max-width: 800px) {
   .menu { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--linea); padding: 12px; }
   .menu hr, .menu-titulo { display: none; } .menu-pie { margin: 0; padding: 0; flex-direction: row; }
-  .menu-marca { padding: 0 12px 0 0 !important; } .contenido { padding: 20px 16px; }
+  .menu-marca { padding: 0 12px 0 0; } .contenido { padding: 20px 16px; }
 }
 
 .cab { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }

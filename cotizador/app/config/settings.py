@@ -48,6 +48,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "core.context_processors.enlaces",
             ],
         },
     },
@@ -99,6 +100,9 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
+
+# Página principal (blog): el logo del menú lleva ahí
+BLOG_URL = os.environ.get("BLOG_URL", "/")
 
 # Carpeta donde se exportan proyectos al blog (Markdown sin precios ni datos del cliente)
 BLOG_EXPORT_DIR = Path(os.environ.get("BLOG_EXPORT_DIR", DATA_DIR / "blog-export"))
