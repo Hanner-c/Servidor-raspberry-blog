@@ -7,7 +7,7 @@ services:
     build:
       context: .
       args:
-        SITE_URL: ${SITE_URL:-https://servidor-hc.tail32d48d.ts.net:8443}
+        SITE_URL: ${SITE_URL:-https://servidor-hc.tail32d48d.ts.net}
     image: blog-hc:latest
     restart: unless-stopped
     ports:

@@ -65,6 +65,16 @@ DATABASES = {
     }
 }
 
+AUTHENTICATION_BACKENDS = ["core.seguridad.BackendConFreno"]
+
+# Caché compartida entre los procesos de Gunicorn (cuenta los intentos de login)
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": DATA_DIR / "cache",
+    }
+}
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -100,6 +110,8 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
+SECURE_HSTS_SECONDS = 0 if DEBUG else 60 * 60 * 24 * 30
+SECURE_REFERRER_POLICY = "same-origin"
 
 # Página principal (blog): el logo del menú lleva ahí
 BLOG_URL = os.environ.get("BLOG_URL", "/")

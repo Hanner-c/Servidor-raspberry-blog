@@ -11,6 +11,9 @@ from core.models import Cliente, Perfil, Proyecto, VisitaTecnica
 def media_temporal(settings, tmp_path):
     settings.MEDIA_ROOT = tmp_path / "media"
     settings.BLOG_EXPORT_DIR = tmp_path / "blog"
+    # En pruebas no hace falta un hash lento y seguro (en producción sí se usa PBKDF2)
+    settings.PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+    settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
     settings.STORAGES = {
         **settings.STORAGES,
         "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
