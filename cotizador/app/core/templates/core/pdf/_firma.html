@@ -1,0 +1,4 @@
+{% load cotizador %}<div class="firma">
+  {% if incluir and proyecto.perfil.firma %}<img src="{{ proyecto.perfil.firma|file_uri }}">{% else %}<div style="height:50px"></div>{% endif %}
+  <div class="linea">{{ proyecto.perfil.encargado }}{% if proyecto.perfil.cargo %}, {{ proyecto.perfil.cargo }}{% endif %}<br><small>{{ proyecto.perfil.empresa }}</small></div>
+</div>

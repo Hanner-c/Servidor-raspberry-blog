@@ -1,0 +1,44 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Cotizador{% endblock %} · Cotizador</title>
+  <link rel="icon" href="{% static 'core/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'core/app.css' %}">
+  <script src="{% static 'core/app.js' %}" defer></script>
+</head>
+<body>
+<div class="app">
+  <nav class="menu" aria-label="Secciones">
+    <a class="menu-marca" href="{% url 'tablero' %}">
+      <img src="{% static 'core/logo-blanco.svg' %}" alt="" width="40" height="32">
+      <span>Cotizador</span>
+    </a>
+    <a href="{% url 'tablero' %}" {% if seccion == 'proyectos' %}aria-current="page"{% endif %}>Proyectos</a>
+    <hr>
+    <span class="menu-titulo">FLUJO DEL PROYECTO</span>
+    <a href="{% url 'seccion' 'visitas' %}" {% if seccion == 'visitas' %}aria-current="page"{% endif %}>Visitas técnicas</a>
+    <a href="{% url 'seccion' 'cotizaciones' %}" {% if seccion == 'cotizaciones' %}aria-current="page"{% endif %}>Cotizaciones</a>
+    <a href="{% url 'seccion' 'avance' %}" {% if seccion == 'avance' %}aria-current="page"{% endif %}>Avance</a>
+    <a href="{% url 'seccion' 'reportes' %}" {% if seccion == 'reportes' %}aria-current="page"{% endif %}>Reportes finales</a>
+    <hr>
+    <a href="{% url 'clientes' %}" {% if seccion == 'clientes' %}aria-current="page"{% endif %}>Clientes</a>
+    <div class="menu-pie">
+      <hr>
+      <span class="menu-titulo">CONFIGURACIÓN</span>
+      <a href="{% url 'perfiles' %}" {% if seccion == 'perfiles' %}aria-current="page"{% endif %}>Perfiles</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="enlace-menu">Cerrar sesión</button></form>
+    </div>
+  </nav>
+  <main class="contenido">
+    {% if messages %}
+      <div class="avisos" role="status">
+        {% for m in messages %}<p class="aviso aviso-{{ m.tags }}">{{ m }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    {% block contenido %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

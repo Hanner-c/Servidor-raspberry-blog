@@ -1,0 +1,54 @@
+{% load cotizador %}<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>{% block titulo %}{% endblock %}</title>
+<style>
+  @font-face { font-family: Inter; font-weight: 400; src: url("file://{{ fuentes }}/inter-400.woff2"); }
+  @font-face { font-family: Inter; font-weight: 600; src: url("file://{{ fuentes }}/inter-600.woff2"); }
+  @font-face { font-family: Pixelify; font-weight: 600; src: url("file://{{ fuentes }}/pixelify-600.woff2"); }
+  @page {
+    size: letter; margin: 18mm 16mm 20mm;
+    @bottom-left { content: "{% autoescape off %}{{ proyecto.perfil.empresa|cut:'"'|cut:'\\' }}{% endautoescape %} · {{ proyecto.codigo }}"; font: 8pt Inter; color: #888; }
+    @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 8pt Inter; color: #888; }
+  }
+  body { font: 9.5pt/1.45 Inter, sans-serif; color: #1d1d1f; }
+  .barra-sup { height: 4px; background: #E53935; margin: -6mm 0 6mm; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+  header .logo { max-height: 52px; max-width: 160px; }
+  header .ini { display: inline-block; width: 46px; height: 46px; line-height: 46px; text-align: center; background: #111; color: #fff; border-radius: 8px; font: 600 16pt Pixelify; }
+  .emisor { font-size: 8.5pt; color: #555; text-align: right; }
+  .emisor strong { color: #111; font-size: 10.5pt; }
+  h1 { font: 600 20pt Pixelify, sans-serif; margin: 14px 0 2px; }
+  h2 { font-size: 11pt; margin: 16px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #E53935; display: inline-block; }
+  .sub { color: #666; margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0; }
+  th { text-align: left; font-size: 8pt; text-transform: uppercase; letter-spacing: .04em; color: #666; border-bottom: 1px solid #bbb; padding: 5px 6px; }
+  td { padding: 5px 6px; border-bottom: 1px solid #eee; vertical-align: top; }
+  .der { text-align: right; } .num { text-align: right; white-space: nowrap; }
+  .datos td:first-child { color: #666; width: 32%; }
+  .totales { width: 45%; margin-left: auto; }
+  .totales td { border: 0; padding: 3px 6px; }
+  .totales .total td { font: 600 13pt Inter; border-top: 2px solid #111; padding-top: 6px; }
+  .texto { white-space: pre-line; margin: 0 0 6px; }
+  .fotos { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fotos img { width: 38mm; height: 38mm; object-fit: cover; border-radius: 4px; }
+  .firma { margin-top: 28px; page-break-inside: avoid; }
+  .firma img { max-height: 60px; max-width: 200px; display: block; }
+  .firma .linea { border-top: 1px solid #111; width: 70mm; padding-top: 4px; margin-top: 4px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 99px; background: #fde7e7; color: #b71c1c; font-size: 8pt; margin: 0 4px 4px 0; }
+  .col2 { display: flex; gap: 16px; } .col2 > div { flex: 1; }
+  .gantt td.c { padding: 0 1px; } .gantt .on { background: #E53935; height: 8px; border-radius: 2px; } .gantt .on.p { background: #f4a9a7; }
+</style></head>
+<body>
+<div class="barra-sup"></div>
+<header>
+  <div>{% if proyecto.perfil.logo %}<img class="logo" src="{{ proyecto.perfil.logo|file_uri }}">{% else %}<span class="ini">{{ proyecto.perfil.iniciales }}</span>{% endif %}</div>
+  <div class="emisor">
+    <strong>{{ proyecto.perfil.empresa }}</strong><br>
+    {% if proyecto.perfil.nit %}NIT {{ proyecto.perfil.nit }}<br>{% endif %}
+    {{ proyecto.perfil.encargado }}{% if proyecto.perfil.cargo %}, {{ proyecto.perfil.cargo }}{% endif %}<br>
+    {% if proyecto.perfil.telefono %}{{ proyecto.perfil.telefono }}{% endif %}{% if proyecto.perfil.correo %} · {{ proyecto.perfil.correo }}{% endif %}<br>
+    {% if proyecto.perfil.direccion %}{{ proyecto.perfil.direccion }}{% endif %}{% if proyecto.perfil.sitio_web %} · {{ proyecto.perfil.sitio_web }}{% endif %}
+  </div>
+</header>
+{% block contenido %}{% endblock %}
+</body></html>

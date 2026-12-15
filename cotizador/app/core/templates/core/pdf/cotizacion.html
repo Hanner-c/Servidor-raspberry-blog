@@ -1,0 +1,31 @@
+{% extends "core/pdf/base.html" %}{% load cotizador %}
+{% block titulo %}Cotización {{ cot.codigo }}{% endblock %}
+{% block contenido %}
+<h1>Cotización {{ cot.codigo }}</h1>
+<p class="sub">{{ proyecto.nombre }} · Emitida el {{ cot.fecha_emision|date:"d/m/Y" }} · Válida por {{ cot.validez_dias }} días</p>
+<table class="datos">
+  <tr><td>Cliente</td><td>{{ proyecto.cliente }}{% if proyecto.cliente.nit %} · NIT {{ proyecto.cliente.nit }}{% endif %}</td></tr>
+  {% if proyecto.visita.direccion %}<tr><td>Dirección</td><td>{{ proyecto.visita.direccion }}</td></tr>{% endif %}
+  {% if proyecto.visita.contacto %}<tr><td>Atención</td><td>{{ proyecto.visita.contacto }}</td></tr>{% endif %}
+</table>
+<h2>Detalle</h2>
+<table>
+  <thead><tr><th>Tipo</th><th>Descripción</th><th class="der">Cant.</th><th class="der">Precio unit.</th><th class="der">Subtotal</th></tr></thead>
+  <tbody>{% for l in cot.lineas.all %}
+    <tr><td>{{ l.get_tipo_display }}</td><td>{{ l.descripcion }}</td><td class="num">{{ l.cantidad|floatformat:"-2" }}</td><td class="num">{{ l.precio_unitario|dinero:cot.simbolo }}</td><td class="num">{{ l.subtotal|dinero:cot.simbolo }}</td></tr>
+  {% endfor %}</tbody>
+</table>
+<table class="totales">
+  <tr><td>Subtotal</td><td class="num">{{ cot.subtotal|dinero:cot.simbolo }}</td></tr>
+  <tr><td>IVA (12 %)</td><td class="num">{{ cot.iva|dinero:cot.simbolo }}</td></tr>
+  <tr class="total"><td>Total</td><td class="num">{{ cot.total|dinero:cot.simbolo }}</td></tr>
+</table>
+<h2>Condiciones</h2>
+<table class="datos">
+  {% if cot.plazo %}<tr><td>Plazo de ejecución</td><td>{{ cot.plazo }}</td></tr>{% endif %}
+  <tr><td>Anticipo</td><td>{% if cot.anticipo %}{{ cot.anticipo }} % ({{ cot.monto_anticipo|dinero:cot.simbolo }}){% else %}Sin anticipo{% endif %}</td></tr>
+  {% if cot.garantia %}<tr><td>Garantía</td><td>{{ cot.garantia }}</td></tr>{% endif %}
+</table>
+{% if cot.condiciones %}<p class="texto">{{ cot.condiciones }}</p>{% endif %}
+{% include "core/pdf/_firma.html" with incluir=cot.incluir_firma %}
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "core/base.html" %}
+{% block titulo %}Proyectos{% endblock %}
+{% block contenido %}
+<div class="cab">
+  <div>
+    <h1>{% if seccion == 'proyectos' %}Proyectos{% else %}{{ filtro }}{% endif %}</h1>
+    <p class="tenue">Cada proyecto avanza por cuatro etapas: visita, cotización, ejecución y cierre.</p>
+  </div>
+  <a class="btn btn-rojo" href="{% url 'nuevo_proyecto' %}">+ Nuevo proyecto</a>
+</div>
+
+{% if not hay_perfiles %}
+<p class="aviso">Para empezar, <a href="{% url 'perfil_nuevo' %}">crea tu perfil</a>: la empresa, el encargado, el logo y la firma que salen en los documentos.</p>
+{% endif %}
+
+<div class="etapas">
+  {% for e in etapas %}
+  <a class="etapa{% if e.activa %} activa{% endif %}" href="{% if e.activa %}{% url 'tablero' %}{% else %}?etapa={{ e.n }}{% endif %}" {% if e.activa %}aria-current="true"{% endif %}>
+    <span class="tenue">Etapa {{ e.n }}</span>
+    <strong>{{ e.label }}</strong>
+    <span class="cifra">{{ e.count }}</span>
+  </a>
+  {% endfor %}
+</div>
+
+<div class="tabla-caja">
+  <form class="buscador" method="get">
+    {% if etapa %}<input type="hidden" name="etapa" value="{{ etapa }}">{% endif %}
+    <label for="buscar">Buscar</label>
+    <input id="buscar" type="search" name="q" value="{{ q }}" placeholder="Cliente, código o nombre del proyecto">
+    <span class="tenue">Mostrando: {{ filtro }}{% if cerrados and not etapa %} · {{ cerrados }} cerrado{{ cerrados|pluralize }}{% endif %}</span>
+  </form>
+  <table class="tabla">
+    <thead><tr><th>Código</th><th>Proyecto</th><th>Cliente</th><th>Etapa</th><th>Avance</th><th>Fecha límite</th></tr></thead>
+    <tbody>
+    {% for p, pct in filas %}
+      <tr>
+        <td class="codigo">{{ p.codigo }}</td>
+        <td><a href="{{ p.get_absolute_url }}">{{ p.nombre }}</a></td>
+        <td>{{ p.cliente }}</td>
+        <td><span class="pildora{% if p.etapa == 5 %} gris{% endif %}">{{ p.get_etapa_display }}</span></td>
+        <td><span class="barra"><span style="width: {{ pct }}%"></span></span> <small>{{ pct }} %</small></td>
+        <td>{{ p.fecha_limite|date:"d/m/Y"|default:"—" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6" class="vacio">No hay proyectos{% if q %} que coincidan con «{{ q }}»{% endif %}.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

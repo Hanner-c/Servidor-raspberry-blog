@@ -1,0 +1,54 @@
+{% extends "core/base.html" %}
+{% block titulo %}Perfiles{% endblock %}
+{% block contenido %}
+<div class="cab"><div><h1>Perfiles</h1>
+<p class="tenue">Quién emite los documentos. El perfil se elige en la visita técnica y se mantiene en la cotización, el avance y el reporte final.</p></div>
+<a class="btn btn-rojo" href="{% url 'perfil_nuevo' %}">+ Nuevo perfil</a></div>
+
+{% if perfiles %}
+<div class="perfiles-lista">
+  {% for p in perfiles %}
+  <a class="tarjeta perfil-item{% if actual and p.pk == actual.pk %} activo{% endif %}" href="{% url 'perfil' p.pk %}">
+    {% if p.logo %}<img class="perfil-logo" src="{{ p.logo.url }}" alt="">{% else %}<span class="perfil-ini">{{ p.iniciales }}</span>{% endif %}
+    <span><strong>{{ p.empresa }}</strong><br><small class="tenue">{{ p.encargado }}</small></span>
+    {% if p.predeterminado %}<span class="pildora">Predeterminado</span>{% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="tarjeta pila" id="form-perfil">{% csrf_token %}
+  <h2>{% if actual %}Editar: {{ actual.empresa }}{% else %}Nuevo perfil{% endif %}</h2>
+  {{ form.non_field_errors }}
+  <div class="rejilla-2 alinear-arriba">
+    <div class="pila">
+      <h3>Logo para documentos</h3>
+      {% if actual.logo %}<img class="vista-logo" src="{{ actual.logo.url }}" alt="Logo actual">{% endif %}
+      {{ form.logo }}<small class="tenue">PNG o SVG. Sale en el encabezado de los PDF.</small>
+    </div>
+    <div class="pila">
+      <h3>Firma virtual</h3>
+      {% if actual.firma %}<img class="firma" src="{{ actual.firma.url }}" alt="Firma actual">{% endif %}
+      {{ form.firma }}
+      <small class="tenue">Sube una imagen de tu firma o dibújala aquí:</small>
+      <canvas class="lienzo-firma" width="500" height="160" aria-label="Área para dibujar la firma"></canvas>
+      <input type="hidden" name="firma_dibujada">
+      <div><button type="button" class="btn btn-borde" data-limpiar-firma>Borrar dibujo</button></div>
+    </div>
+  </div>
+  <div class="rejilla-2">
+    {% include "core/_campo.html" with campo=form.empresa %}
+    {% include "core/_campo.html" with campo=form.nit %}
+    {% include "core/_campo.html" with campo=form.encargado %}
+    {% include "core/_campo.html" with campo=form.cargo %}
+    {% include "core/_campo.html" with campo=form.telefono %}
+    {% include "core/_campo.html" with campo=form.correo %}
+    {% include "core/_campo.html" with campo=form.direccion %}
+    {% include "core/_campo.html" with campo=form.sitio_web %}
+    {% include "core/_campo.html" with campo=form.moneda %}
+  </div>
+  {% include "core/_campo.html" with campo=form.condiciones %}
+  <label class="check">{{ form.predeterminado }} {{ form.predeterminado.label|capfirst }}</label>
+  <div class="acciones"><button class="btn btn-rojo">Guardar perfil</button></div>
+</form>
+{% endblock %}

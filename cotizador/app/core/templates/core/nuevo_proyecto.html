@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% block titulo %}Nuevo proyecto{% endblock %}
+{% block contenido %}
+<a class="volver" href="{% url 'tablero' %}">← Proyectos</a>
+<h1>Nuevo proyecto</h1>
+<form method="post" class="tarjeta pila">{% csrf_token %}
+  {{ form.non_field_errors }}
+  {% include "core/_campo.html" with campo=form.nombre %}
+  <div class="rejilla-2">
+    {% include "core/_campo.html" with campo=form.cliente %}
+    {% include "core/_campo.html" with campo=form.cliente_nuevo %}
+  </div>
+  {% include "core/_campo.html" with campo=form.perfil %}
+  <div class="acciones"><button class="btn btn-rojo">Crear y empezar la visita técnica →</button></div>
+</form>
+{% endblock %}

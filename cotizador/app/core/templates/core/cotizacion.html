@@ -1,0 +1,86 @@
+{% extends "core/base.html" %}{% load cotizador %}
+{% block titulo %}{{ cot.codigo }}{% endblock %}
+{% block contenido %}
+<a class="volver" href="{% url 'tablero' %}">← Proyectos</a>
+<div class="cab"><div>
+  <h1>Cotización {{ cot.codigo }}</h1>
+  <p class="tenue">{{ proyecto.codigo }} · {{ proyecto.nombre }} · Etapa 2 de 4.{% if proyecto.visita.fecha_hora %} Basada en la visita técnica del {{ proyecto.visita.fecha_hora|date:"d/m/Y" }}.{% endif %}</p>
+</div><span class="pildora estado-{{ cot.estado }}">{{ cot.get_estado_display }}</span></div>
+{% include "core/_pasos.html" with paso=2 %}
+{% include "core/_perfil.html" %}
+
+<form method="post" class="pila" id="form-cot">{% csrf_token %}
+  {{ form.non_field_errors }}
+  <section class="tarjeta pila">
+    <div class="rejilla-4">
+      <label class="f">Cliente<input type="text" value="{{ proyecto.cliente }}" disabled></label>
+      {% include "core/_campo.html" with campo=form.fecha_emision %}
+      {% include "core/_campo.html" with campo=form.validez_dias %}
+      {% include "core/_campo.html" with campo=form.moneda %}
+    </div>
+  </section>
+
+  <section class="tarjeta pila">
+    <h2>Detalle</h2>
+    {{ lineas.management_form }}{{ lineas.non_form_errors }}
+    <div class="desplaza">
+      <table class="tabla tabla-form" data-formset="lin" data-totales>
+        <thead><tr><th class="w-tipo">Tipo</th><th>Descripción</th><th class="w-num">Cantidad</th><th class="w-num">Precio unit.</th><th class="w-num der">Subtotal</th><th class="w-x"><span class="oculto">Acciones</span></th></tr></thead>
+        <tbody>
+        {% for f in lineas %}
+          <tr class="fila-form">
+            <td>{{ f.id }}{{ f.tipo }}</td>
+            <td>{{ f.descripcion }}{{ f.descripcion.errors }}</td>
+            <td>{{ f.cantidad }}{{ f.cantidad.errors }}</td>
+            <td>{{ f.precio_unitario }}{{ f.precio_unitario.errors }}</td>
+            <td class="der" data-subtotal>{{ f.instance.subtotal|dinero:cot.simbolo }}</td>
+            <td>{{ f.DELETE.as_hidden }}<button type="button" class="btn-x" data-quitar aria-label="Quitar línea">×</button></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+        <template><tr class="fila-form">
+          <td>{{ lineas.empty_form.id }}{{ lineas.empty_form.tipo }}</td>
+          <td>{{ lineas.empty_form.descripcion }}</td>
+          <td>{{ lineas.empty_form.cantidad }}</td>
+          <td>{{ lineas.empty_form.precio_unitario }}</td>
+          <td class="der" data-subtotal>—</td>
+          <td>{{ lineas.empty_form.DELETE.as_hidden }}<button type="button" class="btn-x" data-quitar aria-label="Quitar línea">×</button></td>
+        </tr></template>
+      </table>
+    </div>
+    <button type="button" class="btn btn-borde" data-agregar="lin">+ Agregar línea</button>
+    <dl class="totales" data-simbolo="{{ cot.simbolo }}">
+      <dt>Subtotal</dt><dd data-t="subtotal">{{ cot.subtotal|dinero:cot.simbolo }}</dd>
+      <dt>IVA (12 %)</dt><dd data-t="iva">{{ cot.iva|dinero:cot.simbolo }}</dd>
+      <dt class="total">Total</dt><dd class="total" data-t="total">{{ cot.total|dinero:cot.simbolo }}</dd>
+    </dl>
+  </section>
+
+  <section class="tarjeta pila">
+    <div class="rejilla-3">
+      {% include "core/_campo.html" with campo=form.plazo %}
+      {% include "core/_campo.html" with campo=form.anticipo %}
+      {% include "core/_campo.html" with campo=form.garantia %}
+    </div>
+    {% include "core/_campo.html" with campo=form.condiciones %}
+  </section>
+
+  <section class="tarjeta firma-caja">
+    <h2>Firma del responsable</h2>
+    {% if proyecto.perfil.firma %}<img class="firma" src="{{ proyecto.perfil.firma.url }}" alt="Firma">{% else %}<p class="tenue">[Firma virtual del perfil] · <a href="{% url 'perfil' proyecto.perfil.pk %}">súbela o dibújala en el perfil</a></p>{% endif %}
+    <span>{{ proyecto.perfil.encargado }} · {{ proyecto.perfil.empresa }}</span>
+    <label class="check">{{ form.incluir_firma }} {{ form.incluir_firma.label|capfirst }}</label>
+  </section>
+
+  <div class="acciones">
+    <button class="btn btn-borde" name="guardar">Guardar</button>
+    <a class="btn btn-borde" href="{% url 'cotizacion_pdf' proyecto.pk %}" target="_blank" data-guardar-antes>Descargar PDF</a>
+    {% if cot.estado == 'borrador' %}<button class="btn btn-borde" name="enviada">Marcar como enviada</button>{% endif %}
+    {% if cot.estado != 'aprobada' %}
+      <button class="btn btn-rojo" name="aprobar" data-confirmar="¿El cliente aprobó la cotización? El proyecto pasa a ejecución.">Cliente aprobó: iniciar proyecto →</button>
+    {% else %}
+      <a class="btn btn-rojo" href="{% url 'avance' proyecto.pk %}">Ir al avance →</a>
+    {% endif %}
+  </div>
+</form>
+{% endblock %}

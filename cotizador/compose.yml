@@ -1,0 +1,30 @@
+# Cotizador (Django). Privado: solo por Tailscale (tailscale serve), nunca por Funnel.
+name: cotizador
+
+services:
+  web:
+    build:
+      context: .
+      target: produccion
+    image: cotizador:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /datos
+      BLOG_EXPORT_DIR: /blog-export
+    volumes:
+      - /srv/datos/apps/cotizador:/datos
+      # Proyectos que publicas en el portafolio (Markdown, sin precios ni datos del cliente)
+      - ../blog/site/src/content/proyectos:/blog-export
+    ports:
+      - "127.0.0.1:8082:8000"
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+
+  pruebas:
+    build:
+      context: .
+      target: pruebas
+    profiles: ["pruebas"]
+    environment:
+      DATA_DIR: /tmp/datos

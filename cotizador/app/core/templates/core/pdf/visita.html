@@ -1,0 +1,29 @@
+{% extends "core/pdf/base.html" %}{% load cotizador %}
+{% block titulo %}Visita técnica {{ proyecto.codigo }}{% endblock %}
+{% block contenido %}
+<h1>Hoja de visita técnica</h1>
+<p class="sub">{{ proyecto.codigo }} · {{ proyecto.nombre }}</p>
+<table class="datos">
+  <tr><td>Cliente</td><td>{{ proyecto.cliente }}</td></tr>
+  <tr><td>Persona de contacto</td><td>{{ visita.contacto|default:"—" }}</td></tr>
+  <tr><td>Teléfono</td><td>{{ visita.telefono|default:"—" }}</td></tr>
+  <tr><td>Dirección</td><td>{{ visita.direccion|default:"—" }}</td></tr>
+  <tr><td>Fecha y hora</td><td>{{ visita.fecha_hora|date:"d/m/Y H:i"|default:"—" }}</td></tr>
+  <tr><td>Técnico responsable</td><td>{{ visita.tecnico|default:"—" }}</td></tr>
+</table>
+{% if visita.solicitud %}<h2>Qué solicita el cliente</h2><p class="texto">{{ visita.solicitud }}</p>{% endif %}
+<h2>Levantamiento en sitio</h2>
+{% if visita.condiciones %}<p class="texto">{{ visita.condiciones }}</p>{% endif %}
+{% if visita.mediciones.exists %}
+<table><thead><tr><th>Medición / elemento</th><th class="der">Cantidad</th><th>Unidad</th></tr></thead><tbody>
+{% for m in visita.mediciones.all %}<tr><td>{{ m.descripcion }}</td><td class="num">{{ m.cantidad }}</td><td>{{ m.get_unidad_display }}</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% if visita.riesgos %}<h2>Requisitos y riesgos</h2><p>{% for r in visita.riesgos_texto %}<span class="pill">{{ r }}</span>{% endfor %}</p>{% endif %}
+{% if visita.notas_riesgos %}<p class="texto">{{ visita.notas_riesgos }}</p>{% endif %}
+{% if visita.recomendaciones %}<h2>Recomendaciones del técnico</h2><p class="texto">{{ visita.recomendaciones }}</p>{% endif %}
+{% if fotos %}<h2>Fotos</h2><div class="fotos">{% for f in fotos %}<img src="{{ f.imagen|file_uri }}">{% endfor %}</div>{% endif %}
+<div class="col2">
+  <div>{% include "core/pdf/_firma.html" with incluir=True %}</div>
+  <div class="firma"><div style="height:50px"></div><div class="linea">{{ visita.firma_cliente|default:"Firma o nombre del cliente" }}</div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+.env
+datos-dev/
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+app/staticfiles/
