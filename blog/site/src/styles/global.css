@@ -12,6 +12,8 @@
   --tarjeta: rgba(255, 255, 255, 0.04);
   --borde: rgba(255, 255, 255, 0.10);
   --pad-x: clamp(20px, 6vw, 80px);
+  --pad-tarjeta: 28px;
+  --pad-linea: 28px;
   --pixel: 'Pixelify Sans', system-ui, sans-serif;
 }
 
@@ -43,12 +45,40 @@ a:hover { color: #B5CBFA; }
   padding: 24px var(--pad-x);
 }
 .cabecera .marca img { height: 40px; display: block; }
-.nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  /* Es un popover solo en pantallas angostas; aquí se anulan los estilos que le da el navegador */
+  position: static; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible;
+}
+.menu-boton { display: none; }
 .nav a {
   padding: 12px 16px; border-radius: 999px; text-decoration: none; color: var(--texto-3);
 }
 .nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
 .nav a[aria-current='page'] { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+/* Celular y tablet: los enlaces se abren con el botón Menú.
+   Un navegador viejo sin popover ignora este bloque y muestra los enlaces como siempre. */
+@supports selector(:popover-open) {
+  @media (max-width: 960px) {
+    .cabecera { flex-wrap: nowrap; padding-block: 14px; }
+    .menu-boton {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px;
+      font: inherit; color: var(--texto); background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; cursor: pointer;
+    }
+    .nav:not(:popover-open) { display: none; }
+    .nav:popover-open {
+      position: absolute; inset: 76px var(--pad-x) auto auto; width: min(280px, calc(100vw - 2 * var(--pad-x)));
+      flex-direction: column; flex-wrap: nowrap; padding: 10px;
+      background: #16203a; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 20px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    }
+    body:has(.nav:popover-open) :is(main, .pie) { pointer-events: none; } /* tocar fuera solo cierra el menú */
+    .nav:popover-open::backdrop { background: rgba(5, 8, 16, 0.55); }
+    .nav a { border-radius: 12px; }
+  }
+}
 
 /* Contenido */
 main {
@@ -78,7 +108,7 @@ h3 { font-weight: 600; font-size: 26px; line-height: 1.15; }
 .tarjeta {
   position: relative;
   display: flex; flex-direction: column; gap: 14px;
-  padding: 28px; border-radius: 24px;
+  padding: var(--pad-tarjeta); border-radius: 24px;
   background: var(--tarjeta); border: 1px solid var(--borde);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   color: var(--texto); text-decoration: none;
@@ -110,10 +140,10 @@ a.tarjeta:hover { border-color: rgba(108, 151, 242, 0.55); transform: translateY
 .pildora.borde { background: transparent; color: var(--texto-3); border-color: rgba(255, 255, 255, 0.25); }
 
 /* Línea de tiempo (logros) */
-.linea { list-style: none; margin: 0; padding: 0 0 0 28px; border-left: 2px solid rgba(108, 151, 242, 0.35); display: flex; flex-direction: column; gap: 24px; }
+.linea { list-style: none; margin: 0; padding: 0 0 0 var(--pad-linea); border-left: 2px solid rgba(108, 151, 242, 0.35); display: flex; flex-direction: column; gap: 24px; }
 .linea > li { position: relative; }
 .linea > li::before {
-  content: ''; position: absolute; left: -36px; top: 30px;
+  content: ''; position: absolute; left: calc(-8px - var(--pad-linea)); top: 30px;
   width: 14px; height: 14px; background: var(--dorado); border-radius: 3px;
 }
 
@@ -167,7 +197,7 @@ a.tarjeta:hover { border-color: rgba(108, 151, 242, 0.55); transform: translateY
 
 /* Proyectos con fotos */
 .proyecto { overflow: hidden; }
-.proyecto-portada { margin: -28px -28px 4px; width: calc(100% + 56px); max-width: none; height: 200px; object-fit: cover; display: block; }
+.proyecto-portada { margin: calc(-1 * var(--pad-tarjeta)) calc(-1 * var(--pad-tarjeta)) 4px; width: calc(100% + 2 * var(--pad-tarjeta)); max-width: none; height: 200px; object-fit: cover; display: block; }
 .proyecto-hero { display: block; width: auto; height: auto; max-width: 100%; max-height: 400px; border-radius: 20px; border: 1px solid var(--borde); }
 .h1-proyecto { font-size: clamp(34px, 5vw, 56px); }
 .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
@@ -176,9 +206,19 @@ a.tarjeta:hover { border-color: rgba(108, 151, 242, 0.55); transform: translateY
 .lista { list-style: disc; margin: 0; padding-left: 18px; color: var(--texto-2); font-size: 15px; line-height: 1.55; }
 .h-chico { font-size: 20px; }
 a.pildora { text-decoration: none; }
-.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 18px; }
 .videos figure { margin: 0; }
 .videos video { width: 100%; border-radius: 16px; border: 1px solid var(--borde); background: #000; display: block; }
 .videos figcaption { color: var(--texto-2); font-size: 14px; margin-top: 8px; }
 .logro-foto { display: block; width: 100%; max-width: 380px; height: auto; border-radius: 14px; margin-top: 12px; border: 1px solid var(--borde); }
 .lista li::marker { color: var(--acento); }
+
+/* Celular: menos márgenes para aprovechar el ancho */
+@media (max-width: 600px) {
+  :root { --pad-tarjeta: 20px; --pad-linea: 18px; }
+  main { padding-block: 28px 48px; gap: 36px; }
+  .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .galeria img { height: 150px; }
+  /* Con menos de 16 px, el iPhone hace zoom solo al tocar un campo */
+  .campo input, .campo select { font-size: 16px; }
+}

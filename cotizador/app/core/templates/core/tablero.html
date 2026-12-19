@@ -37,10 +37,10 @@
       <tr>
         <td class="codigo">{{ p.codigo }}</td>
         <td><a href="{{ p.get_absolute_url }}">{{ p.nombre }}</a></td>
-        <td>{{ p.cliente }}</td>
-        <td><span class="pildora{% if p.etapa == 5 %} gris{% endif %}">{{ p.get_etapa_display }}</span></td>
-        <td><span class="barra"><span style="width: {{ pct }}%"></span></span> <small>{{ pct }} %</small></td>
-        <td>{{ p.fecha_limite|date:"d/m/Y"|default:"—" }}</td>
+        <td data-col="Cliente">{{ p.cliente }}</td>
+        <td data-col="Etapa"><span class="pildora{% if p.etapa == 5 %} gris{% endif %}">{{ p.get_etapa_display }}</span></td>
+        <td data-col="Avance"><span class="barra"><span style="width: {{ pct }}%"></span></span> <small>{{ pct }} %</small></td>
+        <td data-col="Fecha límite">{{ p.fecha_limite|date:"d/m/Y"|default:"—" }}</td>
       </tr>
     {% empty %}
       <tr><td colspan="6" class="vacio">No hay proyectos{% if q %} que coincidan con «{{ q }}»{% endif %}.</td></tr>

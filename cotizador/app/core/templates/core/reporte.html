@@ -14,26 +14,26 @@
   <div class="rejilla-2 alinear-arriba">
     <section class="tarjeta pila">
       <h2>Presupuesto</h2>
-      <table class="tabla">
+      <table class="tabla tabla-resumen">
         <thead><tr><th>Concepto</th><th class="der">Cotizado</th><th class="der">Real</th></tr></thead>
         <tbody>
           {% for etiqueta, cotizado, real in presupuesto %}
-          <tr><td>{{ etiqueta }}</td><td class="der">{{ cotizado|dinero:cot.simbolo }}</td><td class="der">
+          <tr><td>{{ etiqueta }}</td><td data-col="Cotizado" class="der">{{ cotizado|dinero:cot.simbolo }}</td><td data-col="Real" class="der">
             {% if forloop.counter == 1 %}{{ form.real_materiales }}{% elif forloop.counter == 2 %}{{ form.real_mano_obra }}{% else %}{{ form.real_servicios }}{% endif %}
           </td></tr>
           {% endfor %}
-          <tr class="fila-total"><td>Total (sin IVA)</td><td class="der">{{ cotizado_total|dinero:cot.simbolo }}</td><td class="der">{{ rep.real_total|dinero:cot.simbolo }}</td></tr>
+          <tr class="fila-total"><td>Total (sin IVA)</td><td data-col="Cotizado" class="der">{{ cotizado_total|dinero:cot.simbolo }}</td><td data-col="Real" class="der">{{ rep.real_total|dinero:cot.simbolo }}</td></tr>
         </tbody>
       </table>
     </section>
     <section class="tarjeta pila">
       <h2>Tiempo</h2>
-      <table class="tabla">
+      <table class="tabla tabla-resumen">
         <thead><tr><th>Concepto</th><th>Planificado</th><th>Real</th></tr></thead>
         <tbody>
-          <tr><td>Inicio</td><td>{{ proyecto.fecha_inicio|date:"d/m/Y"|default:"—" }}</td><td>{{ proyecto.fecha_inicio|date:"d/m/Y"|default:"—" }}</td></tr>
-          <tr><td>Entrega</td><td>{{ proyecto.fecha_limite|date:"d/m/Y"|default:"—" }}</td><td>{{ form.fecha_entrega }}</td></tr>
-          <tr><td>Horas</td><td>{{ cot.plazo|default:"—" }}</td><td>{{ proyecto.horas_trabajadas }} h</td></tr>
+          <tr><td>Inicio</td><td data-col="Planificado">{{ proyecto.fecha_inicio|date:"d/m/Y"|default:"—" }}</td><td data-col="Real">{{ proyecto.fecha_inicio|date:"d/m/Y"|default:"—" }}</td></tr>
+          <tr><td>Entrega</td><td data-col="Planificado">{{ proyecto.fecha_limite|date:"d/m/Y"|default:"—" }}</td><td data-col="Real">{{ form.fecha_entrega }}</td></tr>
+          <tr><td>Horas</td><td data-col="Planificado">{{ cot.plazo|default:"—" }}</td><td data-col="Real">{{ proyecto.horas_trabajadas }} h</td></tr>
         </tbody>
       </table>
     </section>

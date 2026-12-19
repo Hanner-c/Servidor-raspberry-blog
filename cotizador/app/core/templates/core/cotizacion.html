@@ -29,21 +29,21 @@
         <tbody>
         {% for f in lineas %}
           <tr class="fila-form">
-            <td>{{ f.id }}{{ f.tipo }}</td>
-            <td>{{ f.descripcion }}{{ f.descripcion.errors }}</td>
-            <td>{{ f.cantidad }}{{ f.cantidad.errors }}</td>
-            <td>{{ f.precio_unitario }}{{ f.precio_unitario.errors }}</td>
-            <td class="der" data-subtotal>{{ f.instance.subtotal|dinero:cot.simbolo }}</td>
+            <td data-col="Tipo">{{ f.id }}{{ f.tipo }}</td>
+            <td data-col="Descripción">{{ f.descripcion }}{{ f.descripcion.errors }}</td>
+            <td data-col="Cantidad">{{ f.cantidad }}{{ f.cantidad.errors }}</td>
+            <td data-col="Precio unit.">{{ f.precio_unitario }}{{ f.precio_unitario.errors }}</td>
+            <td data-col="Subtotal" class="der" data-subtotal>{{ f.instance.subtotal|dinero:cot.simbolo }}</td>
             <td>{{ f.DELETE.as_hidden }}<button type="button" class="btn-x" data-quitar aria-label="Quitar línea">×</button></td>
           </tr>
         {% endfor %}
         </tbody>
         <template><tr class="fila-form">
-          <td>{{ lineas.empty_form.id }}{{ lineas.empty_form.tipo }}</td>
-          <td>{{ lineas.empty_form.descripcion }}</td>
-          <td>{{ lineas.empty_form.cantidad }}</td>
-          <td>{{ lineas.empty_form.precio_unitario }}</td>
-          <td class="der" data-subtotal>—</td>
+          <td data-col="Tipo">{{ lineas.empty_form.id }}{{ lineas.empty_form.tipo }}</td>
+          <td data-col="Descripción">{{ lineas.empty_form.descripcion }}</td>
+          <td data-col="Cantidad">{{ lineas.empty_form.cantidad }}</td>
+          <td data-col="Precio unit.">{{ lineas.empty_form.precio_unitario }}</td>
+          <td data-col="Subtotal" class="der" data-subtotal>—</td>
           <td>{{ lineas.empty_form.DELETE.as_hidden }}<button type="button" class="btn-x" data-quitar aria-label="Quitar línea">×</button></td>
         </tr></template>
       </table>

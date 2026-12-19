@@ -39,17 +39,17 @@
         <tbody>
         {% for f in mediciones %}
           <tr class="fila-form">
-            <td>{{ f.id }}{{ f.descripcion }}{{ f.descripcion.errors }}</td>
-            <td>{{ f.cantidad }}</td>
-            <td>{{ f.unidad }}</td>
+            <td data-col="Medición / elemento">{{ f.id }}{{ f.descripcion }}{{ f.descripcion.errors }}</td>
+            <td data-col="Cantidad">{{ f.cantidad }}</td>
+            <td data-col="Unidad">{{ f.unidad }}</td>
             <td>{{ f.DELETE.as_hidden }}<button type="button" class="btn-x" data-quitar aria-label="Quitar fila">×</button></td>
           </tr>
         {% endfor %}
         </tbody>
         <template><tr class="fila-form">
-          <td>{{ mediciones.empty_form.id }}{{ mediciones.empty_form.descripcion }}</td>
-          <td>{{ mediciones.empty_form.cantidad }}</td>
-          <td>{{ mediciones.empty_form.unidad }}</td>
+          <td data-col="Medición / elemento">{{ mediciones.empty_form.id }}{{ mediciones.empty_form.descripcion }}</td>
+          <td data-col="Cantidad">{{ mediciones.empty_form.cantidad }}</td>
+          <td data-col="Unidad">{{ mediciones.empty_form.unidad }}</td>
           <td>{{ mediciones.empty_form.DELETE.as_hidden }}<button type="button" class="btn-x" data-quitar aria-label="Quitar fila">×</button></td>
         </tr></template>
       </table>

@@ -6,7 +6,7 @@
 <div class="tabla-caja"><table class="tabla">
   <thead><tr><th>Nombre</th><th>Contacto</th><th>Teléfono</th><th>NIT</th><th>Proyectos</th></tr></thead>
   <tbody>{% for c in clientes %}
-    <tr><td><a href="{% url 'cliente' c.pk %}">{{ c.nombre }}</a></td><td>{{ c.contacto|default:"—" }}</td><td>{{ c.telefono|default:"—" }}</td><td>{{ c.nit|default:"—" }}</td><td>{{ c.n }}</td></tr>
+    <tr><td><a href="{% url 'cliente' c.pk %}">{{ c.nombre }}</a></td><td data-col="Contacto">{{ c.contacto|default:"—" }}</td><td data-col="Teléfono">{{ c.telefono|default:"—" }}</td><td data-col="NIT">{{ c.nit|default:"—" }}</td><td data-col="Proyectos">{{ c.n }}</td></tr>
   {% empty %}<tr><td colspan="5" class="vacio">Sin clientes todavía.</td></tr>{% endfor %}</tbody>
 </table></div>
 {% endblock %}

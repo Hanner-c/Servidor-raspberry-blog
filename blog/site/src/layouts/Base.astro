@@ -9,7 +9,7 @@ import { COTIZADOR_URL } from '../config';
 interface Props { titulo?: string; descripcion?: string; }
 const { titulo, descripcion = 'Hanner Chuc: estudiante de Ingeniería en Electrónica. Sistemas embebidos, robótica, visión por computadora e impresión 3D.' } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} · Hanner C` : 'Hanner C';
-const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
+const ruta = Astro.url.pathname.replace(/(\/index)?(\.html)?\/?$/, '') || '/';
 const enlaces = [
   { href: '/', texto: 'Inicio' },
   { href: '/sobre-mi', texto: 'Sobre mí' },
@@ -36,7 +36,11 @@ const activo = (href: string) => (href === '/' ? ruta === '/' : href.startsWith(
   <body>
     <header class="cabecera">
       <a class="marca" href="/" aria-label="Inicio"><img src="/logo-blanco.svg" alt="Hanner C" width="50" height="40" /></a>
-      <nav class="nav" aria-label="Principal">
+      <button class="menu-boton" type="button" popovertarget="menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" /></svg>
+        Menú
+      </button>
+      <nav class="nav" id="menu" popover aria-label="Principal">
         {enlaces.map((e) => (
           <a href={e.href} aria-current={activo(e.href) ? 'page' : undefined}>{e.texto}</a>
         ))}

@@ -46,10 +46,36 @@ h3 { font-size: 15px; margin: 0; }
 .menu-pie { margin-top: auto; padding-top: 24px; display: flex; flex-direction: column; gap: 4px; }
 .enlace-menu { background: none; border: 0; font: inherit; text-align: left; cursor: pointer; width: 100%; }
 .contenido { flex: 999 1 560px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 24px; max-width: 1200px; }
+.menu-boton { display: none; }
+.menu-lista {
+  flex: 1; display: flex; flex-direction: column; gap: 4px;
+  /* Es un popover solo en pantallas angostas; aquí se anulan los estilos que le da el navegador */
+  position: static; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible;
+}
 @media (max-width: 800px) {
-  .menu { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--linea); padding: 12px; }
-  .menu hr, .menu-titulo { display: none; } .menu-pie { margin: 0; padding: 0; flex-direction: row; }
-  .menu-marca { padding: 0 12px 0 0; } .contenido { padding: 20px 16px; }
+  .app { flex-direction: column; flex-wrap: nowrap; }
+  .menu { flex: none; border-right: 0; border-bottom: 1px solid var(--linea); padding: 10px 16px; }
+  .menu-marca { padding: 0; }
+  .contenido { flex: 1; width: 100%; padding: 20px 16px; }
+  .rejilla-2.alinear-arriba { grid-template-columns: minmax(0, 1fr) !important; }
+}
+/* Los enlaces se abren con el botón Menú. Un navegador viejo sin popover los muestra siempre. */
+@supports selector(:popover-open) {
+  @media (max-width: 800px) {
+    .menu { flex-direction: row; align-items: center; justify-content: space-between; }
+    .menu-boton {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; font: inherit;
+      color: var(--texto); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.2); border-radius: 8px; cursor: pointer;
+    }
+    .menu-lista:not(:popover-open) { display: none; }
+    .menu-lista:popover-open {
+      position: absolute; inset: 70px 16px auto auto; width: min(300px, calc(100vw - 32px)); padding: 10px;
+      background: #1b1c22; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.6);
+    }
+    body:has(.menu-lista:popover-open) .contenido { pointer-events: none; } /* tocar fuera solo cierra el menú */
+    .menu-lista::backdrop { background: rgba(0,0,0,.55); }
+    .menu-lista hr { margin: 6px 0; } .menu-pie { margin: 0; padding: 0; }
+  }
 }
 
 .cab { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
@@ -175,7 +201,7 @@ summary { cursor: pointer; font-weight: 600; }
 .tachado { text-decoration: line-through; color: var(--tenue); }
 .gantt-fotos { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .gantt-fotos img { width: 36px; height: 36px; object-fit: cover; border-radius: 6px; display: block; }
-.subir-mini { margin: 0; }
+.subir-mini { margin: 0; position: relative; } /* relative: si no, el input oculto ensancha toda la página */
 .subir-mini label { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border: 1px dashed rgba(255,255,255,.35); border-radius: 6px; cursor: pointer; color: var(--tenue); }
 .subir-mini input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .bitacora { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -191,3 +217,34 @@ summary { cursor: pointer; font-weight: 600; }
 .login { display: flex; align-items: center; justify-content: center; padding: 16px; }
 .login-caja { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 16px; align-items: center; }
 .login-caja form { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+
+/* Celular: las tablas se leen como tarjetas, sin deslizar de lado */
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px; } /* con menos, el iPhone hace zoom al tocar un campo */
+  h1 { font-size: 28px; }
+  .tarjeta { padding: 18px; }
+  .etapas { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .acciones .btn, .acciones form { width: 100%; }
+  .buscador input { flex-basis: 100%; }
+  .tabla-caja .tabla, .tabla-form { min-width: 0; display: block; }
+  .tabla-caja thead, .tabla-form thead { display: none; }
+  .tabla-caja tbody, .tabla-form tbody { display: block; }
+  .tabla-caja tr { display: block; padding: 14px 16px; border-top: 1px solid var(--linea); }
+  .tabla-caja td { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; border: 0; text-align: right; }
+  .tabla-caja td:not([data-col]) { display: block; text-align: left; font-weight: 600; }
+  .tabla-caja td[data-col]::before { content: attr(data-col); color: var(--tenue); font-size: 13px; }
+  .tabla-form tr:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; padding: 14px 0; border-top: 1px solid var(--linea); }
+  .tabla-form td { display: block; padding: 0; border: 0; min-width: 0; }
+  .tabla-form td[data-col]::before { content: attr(data-col); display: block; color: var(--tenue); font-size: 13px; margin-bottom: 4px; }
+  .tabla-form td[data-col^="Desc"], .tabla-form td[data-col^="Medición"], .tabla-form td[data-col="Tipo"] { grid-column: 1 / -1; }
+  .tabla-form td.der { text-align: left; }
+  .tabla-form td:last-child { grid-column: 2; text-align: right; }
+  .tabla-resumen, .tabla-resumen tbody { display: block; }
+  .tabla-resumen thead { display: none; }
+  .tabla-resumen tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 12px; padding: 12px 0; border-top: 1px solid var(--linea); }
+  .tabla-resumen td { display: block; padding: 0; border: 0; }
+  .tabla-resumen td:first-child { grid-column: 1 / -1; font-weight: 600; }
+  .tabla-resumen td.der { text-align: left; }
+  .tabla-resumen td[data-col]::before { content: attr(data-col); display: block; color: var(--tenue); font-size: 13px; }
+  .tabla-resumen input { min-width: 0; }
+}
